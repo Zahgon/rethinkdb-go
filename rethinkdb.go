@@ -1,7 +1,6 @@
 package rethinkdb
 
 import (
-	"log/slog"
 	"reflect"
 
 	"gopkg.in/rethinkdb/rethinkdb-go.v6/encoding"
@@ -34,17 +33,8 @@ func init() {
 // passed into this function. If no parameters are passed then the driver will
 // default to checking for the rethinkdb tag (the rethinkdb tag is always included)
 // Old-style gorethink tag is also supported but deprecated
-func SetTags(tags ...string) {
-	encoding.Tags = append(tags, encoding.TagName, encoding.OldTagName)
-}
+func SetTags(tags ...string) { _ = "STUB: not implemented"; return }
 
 // SetVerbose allows the driver logging level to be set. If true is passed then
 // the log level is set to Debug otherwise it defaults to Info.
-func SetVerbose(verbose bool) {
-	if verbose {
-		slog.SetLogLoggerLevel(slog.LevelDebug)
-		return
-	}
-
-	slog.SetLogLoggerLevel(slog.LevelInfo)
-}
+func SetVerbose(verbose bool) { _ = "STUB: not implemented"; return }

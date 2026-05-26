@@ -7,8 +7,6 @@ import (
 	"time"
 
 	"context"
-
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
 )
 
 // A Session represents a connection to a RethinkDB cluster and should be used
@@ -110,9 +108,7 @@ type ConnectOpts struct {
 	Log *slog.Logger
 }
 
-func (o ConnectOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o ConnectOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Connect creates a new database session. To view the available connection
 // options see ConnectOpts.
@@ -136,204 +132,71 @@ func (o ConnectOpts) toMap() map[string]interface{} {
 //		Database: "test",
 //		AuthKey:  "14daak1cad13dj",
 //	})
-func Connect(opts ConnectOpts) (*Session, error) {
-	var addresses = opts.Addresses
-	if len(addresses) == 0 {
-		addresses = []string{opts.Address}
-	}
+func Connect(opts ConnectOpts) (*Session, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	hosts := make([]Host, len(addresses))
-	for i, address := range addresses {
-		hostname, port := splitAddress(address)
-		hosts[i] = NewHost(hostname, port)
-	}
-	if len(hosts) <= 0 {
-		return nil, ErrNoHosts
-	}
+// Connect
 
-	// Connect
-	s := &Session{
-		hosts: hosts,
-		opts:  &opts,
-	}
-
-	err := s.Reconnect()
-	if err != nil {
-		// note: s.Reconnect() will initialize cluster information which
-		// will cause the .IsConnected() method to be caught in a loop
-		return &Session{
-			hosts: hosts,
-			opts:  &opts,
-		}, err
-	}
-
-	return s, nil
-}
+// note: s.Reconnect() will initialize cluster information which
+// will cause the .IsConnected() method to be caught in a loop
 
 // CloseOpts allows calls to the Close function to be configured.
 type CloseOpts struct {
 	NoReplyWait bool `rethinkdb:"noreplyWait,omitempty"`
 }
 
-func (o CloseOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o CloseOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // IsConnected returns true if session has a valid connection.
-func (s *Session) IsConnected() bool {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
-	if s.cluster == nil || s.closed {
-		return false
-	}
-	return s.cluster.IsConnected()
-}
+func (s *Session) IsConnected() bool { _ = "STUB: not implemented"; return false }
 
 // Reconnect closes and re-opens a session.
-func (s *Session) Reconnect(optArgs ...CloseOpts) error {
-	var err error
-
-	if err = s.Close(optArgs...); err != nil {
-		return err
-	}
-
-	s.mu.Lock()
-	s.cluster, err = NewCluster(s.hosts, s.opts)
-	if err != nil {
-		s.mu.Unlock()
-		return err
-	}
-
-	s.closed = false
-	s.mu.Unlock()
-
-	return nil
-}
+func (s *Session) Reconnect(optArgs ...CloseOpts) error { _ = "STUB: not implemented"; return nil }
 
 // Close closes the session
-func (s *Session) Close(optArgs ...CloseOpts) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	if s.closed {
-		return nil
-	}
-
-	if len(optArgs) >= 1 {
-		if optArgs[0].NoReplyWait {
-			s.mu.Unlock()
-			s.NoReplyWait()
-			s.mu.Lock()
-		}
-	}
-
-	if s.cluster != nil {
-		return s.cluster.Close()
-	}
-	s.cluster = nil
-	s.closed = true
-
-	return nil
-}
+func (s *Session) Close(optArgs ...CloseOpts) error { _ = "STUB: not implemented"; return nil }
 
 // SetInitialPoolCap sets the initial capacity of the connection pool.
-func (s *Session) SetInitialPoolCap(n int) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	s.opts.InitialCap = n
-	s.cluster.SetInitialPoolCap(n)
-}
+func (s *Session) SetInitialPoolCap(n int) { _ = "STUB: not implemented"; return }
 
 // SetMaxIdleConns sets the maximum number of connections in the idle
 // connection pool.
-func (s *Session) SetMaxIdleConns(n int) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	s.opts.MaxIdle = n
-	s.cluster.SetMaxIdleConns(n)
-}
+func (s *Session) SetMaxIdleConns(n int) { _ = "STUB: not implemented"; return }
 
 // SetMaxOpenConns sets the maximum number of open connections to the database.
-func (s *Session) SetMaxOpenConns(n int) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	s.opts.MaxOpen = n
-	s.cluster.SetMaxOpenConns(n)
-}
+func (s *Session) SetMaxOpenConns(n int) { _ = "STUB: not implemented"; return }
 
 // NoReplyWait ensures that previous queries with the noreply flag have been
 // processed by the server. Note that this guarantee only applies to queries
 // run on the given connection
-func (s *Session) NoReplyWait() error {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
+func (s *Session) NoReplyWait() error { _ = "STUB: not implemented"; return nil }
 
-	if s.closed {
-		return ErrConnectionClosed
-	}
-
-	return s.cluster.Exec(context.TODO(), Query{ // nil = connection opts' defaults
-		Type: p.Query_NOREPLY_WAIT,
-	})
-}
+// nil = connection opts' defaults
 
 // Use changes the default database used
-func (s *Session) Use(database string) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	s.opts.Database = database
-}
+func (s *Session) Use(database string) { _ = "STUB: not implemented"; return }
 
 // Database returns the selected database set by Use
-func (s *Session) Database() string {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
-	return s.opts.Database
-}
+func (s *Session) Database() string { _ = "STUB: not implemented"; return "" }
 
 // Query executes a ReQL query using the session to connect to the database
 func (s *Session) Query(ctx context.Context, q Query) (*Cursor, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
-	if s.closed {
-		return nil, ErrConnectionClosed
-	}
-
-	return s.cluster.Query(ctx, q)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Exec executes a ReQL query using the session to connect to the database
-func (s *Session) Exec(ctx context.Context, q Query) error {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-
-	if s.closed {
-		return ErrConnectionClosed
-	}
-
-	return s.cluster.Exec(ctx, q)
-}
+func (s *Session) Exec(ctx context.Context, q Query) error { _ = "STUB: not implemented"; return nil }
 
 // Server returns the server name and server UUID being used by a connection.
 func (s *Session) Server() (ServerResponse, error) {
-	return s.cluster.Server()
+	_ = "STUB: not implemented"
+	return *new(ServerResponse), nil
 }
 
 // SetHosts resets the hosts used when connecting to the RethinkDB cluster
-func (s *Session) SetHosts(hosts []Host) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-
-	s.hosts = hosts
-}
+func (s *Session) SetHosts(hosts []Host) { _ = "STUB: not implemented"; return }
 
 func (s *Session) newQuery(t Term, opts map[string]interface{}) (Query, error) {
-	return newQuery(t, opts, s.opts)
+	_ = "STUB: not implemented"
+	return *new(Query), nil
 }

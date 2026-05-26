@@ -34,35 +34,17 @@ func init() {
 }
 
 // IgnoreType causes the encoder to ignore a type when encoding
-func IgnoreType(t reflect.Type) {
-	encoderCache.Lock()
-	encoderCache.m[t] = doNothingEncoder
-	encoderCache.Unlock()
-}
+func IgnoreType(t reflect.Type) { _ = "STUB: not implemented"; return }
 
 func SetTypeEncoding(
 	t reflect.Type,
 	encode func(value interface{}) (interface{}, error),
 	decode func(encoded interface{}, value reflect.Value) error,
 ) {
-	encoderCache.Lock()
-	encoderCache.m[t] = func(v reflect.Value) (interface{}, error) {
-		return encode(v.Interface())
-	}
-	encoderCache.Unlock()
-
-	dec := func(dv reflect.Value, sv reflect.Value) error {
-		return decode(sv.Interface(), dv)
-	}
-	decoderCache.Lock()
-	// decode as pointer
-	decoderCache.m[decoderCacheKey{dt: t, st: emptyInterfaceType}] = dec
-	// decode as value
-	decoderCache.m[decoderCacheKey{dt: t, st: mapInterfaceType}] = dec
-
-	if t.Kind() == reflect.Ptr {
-		decoderCache.m[decoderCacheKey{dt: t.Elem(), st: emptyInterfaceType}] = dec
-		decoderCache.m[decoderCacheKey{dt: t.Elem(), st: mapInterfaceType}] = dec
-	}
-	decoderCache.Unlock()
+	_ = "STUB: not implemented"
+	return
 }
+
+// decode as pointer
+
+// decode as value

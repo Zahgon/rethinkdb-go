@@ -1,17 +1,11 @@
 package rethinkdb
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
-	"reflect"
 	"sync"
 
 	"context"
-
-	"github.com/opentracing/opentracing-go"
-	"gopkg.in/rethinkdb/rethinkdb-go.v6/encoding"
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
 )
 
 var (
@@ -20,28 +14,8 @@ var (
 )
 
 func newCursor(ctx context.Context, conn *Connection, cursorType string, token int64, term *Term, opts map[string]interface{}) *Cursor {
-	if cursorType == "" {
-		cursorType = "Cursor"
-	}
-
-	connOpts := &ConnectOpts{}
-	if conn != nil {
-		connOpts = conn.opts
-	}
-
-	cursor := &Cursor{
-		conn:       conn,
-		connOpts:   connOpts,
-		token:      token,
-		cursorType: cursorType,
-		term:       term,
-		opts:       opts,
-		buffer:     make([]interface{}, 0),
-		responses:  make([]json.RawMessage, 0),
-		ctx:        ctx,
-	}
-
-	return cursor
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Cursor is the result of a query. Its cursor starts before the first row
@@ -84,92 +58,25 @@ type Cursor struct {
 }
 
 // Profile returns the information returned from the query profiler.
-func (c *Cursor) Profile() interface{} {
-	if c == nil {
-		return nil
-	}
-
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-
-	return c.profile
-}
+func (c *Cursor) Profile() interface{} { _ = "STUB: not implemented"; return nil }
 
 // Type returns the cursor type (by default "Cursor")
-func (c *Cursor) Type() string {
-	if c == nil {
-		return "Cursor"
-	}
-
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-
-	return c.cursorType
-}
+func (c *Cursor) Type() string { _ = "STUB: not implemented"; return "" }
 
 // Err returns nil if no errors happened during iteration, or the actual
 // error otherwise.
-func (c *Cursor) Err() error {
-	if c == nil {
-		return errNilCursor
-	}
-
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-
-	return c.lastErr
-}
+func (c *Cursor) Err() error { _ = "STUB: not implemented"; return nil }
 
 // Close closes the cursor, preventing further enumeration. If the end is
 // encountered, the cursor is connClosed automatically. Close is idempotent.
-func (c *Cursor) Close() error {
-	if c == nil {
-		return errNilCursor
-	}
+func (c *Cursor) Close() error { _ = "STUB: not implemented"; return nil }
 
-	c.mu.Lock()
-	defer c.mu.Unlock()
+// If cursor is already connClosed return immediately
 
-	var err error
+// Get connection and check its valid, don't need to lock as this is only
+// set when the cursor is created
 
-	// If cursor is already connClosed return immediately
-	closed := c.closed
-	if closed {
-		return nil
-	}
-
-	// Get connection and check its valid, don't need to lock as this is only
-	// set when the cursor is created
-	conn := c.conn
-	if conn == nil {
-		return nil
-	}
-	if conn.isClosed() {
-		return nil
-	}
-
-	// Stop any unfinished queries
-	if !c.finished {
-		_, _, err = conn.Query(c.ctx, newStopQuery(c.token))
-	}
-
-	if c.releaseConn != nil {
-		if err := c.releaseConn(); err != nil {
-			return err
-		}
-	}
-
-	if span := opentracing.SpanFromContext(c.ctx); span != nil {
-		span.Finish()
-	}
-
-	c.closed = true
-	c.conn = nil
-	c.buffer = nil
-	c.responses = nil
-
-	return err
-}
+// Stop any unfinished queries
 
 // Next retrieves the next document from the result set, blocking if necessary.
 // This method will also automatically retrieve another batch of documents from
@@ -183,59 +90,11 @@ func (c *Cursor) Close() error {
 //
 // Also note that you are able to reuse the same variable multiple times as
 // `Next` zeroes the value before scanning in the result.
-func (c *Cursor) Next(dest interface{}) bool {
-	if c == nil {
-		return false
-	}
-
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
-		return false
-	}
-
-	hasMore, err := c.nextLocked(dest, true)
-	if c.handleErrorLocked(err) != nil {
-		c.mu.Unlock()
-		c.Close()
-		return false
-	}
-	c.mu.Unlock()
-
-	if !hasMore {
-		c.Close()
-	}
-
-	return hasMore
-}
+func (c *Cursor) Next(dest interface{}) bool { _ = "STUB: not implemented"; return false }
 
 func (c *Cursor) nextLocked(dest interface{}, progressCursor bool) (bool, error) {
-	for {
-		if err := c.seekCursor(true); err != nil {
-			return false, err
-		}
-
-		if c.closed {
-			return false, nil
-		}
-
-		if len(c.buffer) == 0 && c.finished {
-			return false, nil
-		}
-
-		if len(c.buffer) > 0 {
-			data := c.buffer[0]
-			if progressCursor {
-				c.buffer = c.buffer[1:]
-			}
-			err := encoding.Decode(dest, data)
-			if err != nil {
-				return false, err
-			}
-
-			return true, nil
-		}
-	}
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 // Peek behaves similarly to Next, retrieving the next document from the result set
@@ -256,44 +115,11 @@ func (c *Cursor) nextLocked(dest interface{}, progressCursor bool) (bool, error)
 // Peek returns true if a document was successfully unmarshalled onto result,
 // and false at the end of the result set or if an error happened. Peek also
 // returns the error (if any) that occurred
-func (c *Cursor) Peek(dest interface{}) (bool, error) {
-	if c == nil {
-		return false, errNilCursor
-	}
-
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
-		return false, nil
-	}
-
-	hasMore, err := c.nextLocked(dest, false)
-	if _, isDecodeErr := err.(*encoding.DecodeTypeError); isDecodeErr {
-		c.mu.Unlock()
-		return false, err
-	}
-
-	if c.handleErrorLocked(err) != nil {
-		c.mu.Unlock()
-		c.Close()
-		return false, err
-	}
-	c.mu.Unlock()
-
-	return hasMore, nil
-}
+func (c *Cursor) Peek(dest interface{}) (bool, error) { _ = "STUB: not implemented"; return false, nil }
 
 // Skip progresses the cursor by one record. It is useful after a successful
 // Peek to avoid duplicate decoding work.
-func (c *Cursor) Skip() {
-	if c == nil {
-		return
-	}
-
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	c.pendingSkips++
-}
+func (c *Cursor) Skip() { _ = "STUB: not implemented"; return }
 
 // NextResponse retrieves the next raw response from the result set, blocking if necessary.
 // Unlike Next the returned response is the raw JSON document returned from the
@@ -301,49 +127,11 @@ func (c *Cursor) Skip() {
 //
 // NextResponse returns false (and a nil byte slice) at the end of the result
 // set or if an error happened.
-func (c *Cursor) NextResponse() ([]byte, bool) {
-	if c == nil {
-		return nil, false
-	}
-
-	c.mu.Lock()
-	if c.closed {
-		c.mu.Unlock()
-		return nil, false
-	}
-
-	b, hasMore, err := c.nextResponseLocked()
-	if c.handleErrorLocked(err) != nil {
-		c.mu.Unlock()
-		c.Close()
-		return nil, false
-	}
-	c.mu.Unlock()
-
-	if !hasMore {
-		c.Close()
-	}
-
-	return b, hasMore
-}
+func (c *Cursor) NextResponse() ([]byte, bool) { _ = "STUB: not implemented"; return nil, false }
 
 func (c *Cursor) nextResponseLocked() ([]byte, bool, error) {
-	for {
-		if err := c.seekCursor(false); err != nil {
-			return nil, false, err
-		}
-
-		if len(c.responses) == 0 && c.finished {
-			return nil, false, nil
-		}
-
-		if len(c.responses) > 0 {
-			var response json.RawMessage
-			response, c.responses = c.responses[0], c.responses[1:]
-
-			return []byte(response), true, nil
-		}
-	}
+	_ = "STUB: not implemented"
+	return nil, false, nil
 }
 
 // All retrieves all documents from the result set into the provided slice
@@ -356,115 +144,21 @@ func (c *Cursor) nextResponseLocked() ([]byte, bool, error) {
 // `All` zeroes the value before scanning in the result. It also attempts
 // to reuse the existing slice without allocating any more space by either
 // resizing or returning a selection of the slice if necessary.
-func (c *Cursor) All(result interface{}) error {
-	if c == nil {
-		return errNilCursor
-	}
-
-	resultv := reflect.ValueOf(result)
-	if resultv.Kind() != reflect.Ptr || resultv.Elem().Kind() != reflect.Slice {
-		panic("result argument must be a slice address")
-	}
-	slicev := resultv.Elem()
-	slicev = slicev.Slice(0, slicev.Cap())
-	elemt := slicev.Type().Elem()
-	i := 0
-	for {
-		if slicev.Len() == i {
-			elemp := reflect.New(elemt)
-			if !c.Next(elemp.Interface()) {
-				break
-			}
-			slicev = reflect.Append(slicev, elemp.Elem())
-			slicev = slicev.Slice(0, slicev.Cap())
-		} else {
-			if !c.Next(slicev.Index(i).Addr().Interface()) {
-				break
-			}
-		}
-		i++
-	}
-	resultv.Elem().Set(slicev.Slice(0, i))
-
-	if err := c.Err(); err != nil {
-		_ = c.Close()
-		return err
-	}
-
-	if err := c.Close(); err != nil {
-		return err
-	}
-
-	return nil
-}
+func (c *Cursor) All(result interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // One retrieves a single document from the result set into the provided
 // slice and closes the cursor.
 //
 // Also note that you are able to reuse the same variable multiple times as
 // `One` zeroes the value before scanning in the result.
-func (c *Cursor) One(result interface{}) error {
-	if c == nil {
-		return errNilCursor
-	}
-
-	if c.IsNil() {
-		c.Close()
-		return ErrEmptyResult
-	}
-
-	hasResult := c.Next(result)
-
-	if err := c.Err(); err != nil {
-		c.Close()
-		return err
-	}
-
-	if err := c.Close(); err != nil {
-		return err
-	}
-
-	if !hasResult {
-		return ErrEmptyResult
-	}
-
-	return nil
-}
+func (c *Cursor) One(result interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // Interface retrieves all documents from the result set and returns the data
 // as an interface{} and closes the cursor.
 //
 // If the query returns multiple documents then a slice will be returned,
 // otherwise a single value will be returned.
-func (c *Cursor) Interface() (interface{}, error) {
-	if c == nil {
-		return nil, errNilCursor
-	}
-
-	var results []interface{}
-	var result interface{}
-	for c.Next(&result) {
-		results = append(results, result)
-	}
-
-	if err := c.Err(); err != nil {
-		return nil, err
-	}
-
-	c.mu.RLock()
-	isSingleValue := c.isSingleValue
-	c.mu.RUnlock()
-
-	if isSingleValue {
-		if len(results) == 0 {
-			return nil, nil
-		}
-
-		return results[0], nil
-	}
-
-	return results, nil
-}
+func (c *Cursor) Interface() (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Listen listens for rows from the database and sends the result onto the given
 // channel. The type that the row is scanned into is determined by the element
@@ -482,149 +176,43 @@ func (c *Cursor) Interface() (interface{}, error) {
 //	<- ch // 1
 //	<- ch // 2
 //	<- ch // 3
-func (c *Cursor) Listen(channel interface{}) {
-	go func() {
-		channelv := reflect.ValueOf(channel)
-		if channelv.Kind() != reflect.Chan {
-			panic("input argument must be a channel")
-		}
-		elemt := channelv.Type().Elem()
-		for {
-			elemp := reflect.New(elemt)
-			if !c.Next(elemp.Interface()) {
-				break
-			}
-			channelv.Send(elemp.Elem())
-		}
-
-		c.Close()
-		channelv.Close()
-	}()
-}
+func (c *Cursor) Listen(channel interface{}) { _ = "STUB: not implemented"; return }
 
 // IsNil tests if the current row is nil.
-func (c *Cursor) IsNil() bool {
-	if c == nil {
-		return true
-	}
-
-	c.mu.RLock()
-	defer c.mu.RUnlock()
-
-	if len(c.buffer) > 0 {
-		return c.buffer[0] == nil
-	}
-
-	if len(c.responses) > 0 {
-		response := c.responses[0]
-		if response == nil {
-			return true
-		}
-
-		if string(response) == "null" {
-			return true
-		}
-
-		return false
-	}
-
-	return true
-}
+func (c *Cursor) IsNil() bool { _ = "STUB: not implemented"; return false }
 
 // fetchMore fetches more rows from the database.
 //
 // If wait is true then it will wait for the database to reply otherwise it
 // will return after sending the continue query.
-func (c *Cursor) fetchMore() error {
-	var err error
-
-	if !c.fetching {
-		c.fetching = true
-
-		if c.closed {
-			return errCursorClosed
-		}
-
-		q := Query{
-			Type:  p.Query_CONTINUE,
-			Token: c.token,
-		}
-
-		c.mu.Unlock()
-		_, _, err = c.conn.Query(c.ctx, q)
-		c.mu.Lock()
-	}
-
-	return err
-}
+func (c *Cursor) fetchMore() error { _ = "STUB: not implemented"; return nil }
 
 // handleError sets the value of lastErr to err if lastErr is not yet set.
-func (c *Cursor) handleError(err error) error {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+func (c *Cursor) handleError(err error) error { _ = "STUB: not implemented"; return nil }
 
-	return c.handleErrorLocked(err)
-}
-
-func (c *Cursor) handleErrorLocked(err error) error {
-	if c.lastErr == nil {
-		c.lastErr = err
-	}
-
-	return c.lastErr
-}
+func (c *Cursor) handleErrorLocked(err error) error { _ = "STUB: not implemented"; return nil }
 
 // extend adds the result of a continue query to the cursor.
-func (c *Cursor) extend(response *Response) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+func (c *Cursor) extend(response *Response) { _ = "STUB: not implemented"; return }
 
-	c.extendLocked(response)
-}
-
-func (c *Cursor) extendLocked(response *Response) {
-	c.responses = append(c.responses, response.Responses...)
-	c.finished = response.Type != p.Response_SUCCESS_PARTIAL
-	c.fetching = false
-	c.isAtom = response.Type == p.Response_SUCCESS_ATOM
-}
+func (c *Cursor) extendLocked(response *Response) { _ = "STUB: not implemented"; return }
 
 // seekCursor takes care of loading more data if needed and applying pending skips
 //
 // bufferResponse determines whether the response will be parsed into the buffer
-func (c *Cursor) seekCursor(bufferResponse bool) error {
-	if c.lastErr != nil {
-		return c.lastErr
-	}
+func (c *Cursor) seekCursor(bufferResponse bool) error { _ = "STUB: not implemented"; return nil }
 
-	if len(c.buffer) == 0 && len(c.responses) == 0 && c.closed {
-		return errCursorClosed
-	}
+// Loop over loading data, applying skips as necessary and loading more data as needed
+// until either the cursor is connClosed or finished, or we have applied all outstanding
+// skips and data is available
 
-	// Loop over loading data, applying skips as necessary and loading more data as needed
-	// until either the cursor is connClosed or finished, or we have applied all outstanding
-	// skips and data is available
-	for {
-		c.applyPendingSkips(bufferResponse) // if we are buffering the responses, skip can drain from the buffer
+// if we are buffering the responses, skip can drain from the buffer
 
-		if bufferResponse && len(c.buffer) == 0 && len(c.responses) > 0 {
-			if err := c.bufferNextResponse(); err != nil {
-				return err
-			}
-			continue // go around the loop again to re-apply pending skips
-		} else if len(c.buffer) == 0 && len(c.responses) == 0 && !c.finished {
-			//  We skipped all of our data, load some more
-			if err := c.fetchMore(); err != nil {
-				return err
-			}
-			if c.closed {
-				return nil
-			}
-			continue // go around the loop again to re-apply pending skips
-		}
-		return nil
-	}
-}
+// go around the loop again to re-apply pending skips
+
+//  We skipped all of our data, load some more
+
+// go around the loop again to re-apply pending skips
 
 // applyPendingSkips applies all pending skips to the buffer and
 // returns whether there are more pending skips to be applied
@@ -632,76 +220,18 @@ func (c *Cursor) seekCursor(bufferResponse bool) error {
 // if drainFromBuffer is true, we will drain from the buffer, otherwise
 // we drain from the responses
 func (c *Cursor) applyPendingSkips(drainFromBuffer bool) (stillPending bool) {
-	if c.pendingSkips == 0 {
-		return false
-	}
-
-	if drainFromBuffer {
-		if len(c.buffer) > c.pendingSkips {
-			c.buffer = c.buffer[c.pendingSkips:]
-			c.pendingSkips = 0
-			return false
-		}
-
-		c.pendingSkips -= len(c.buffer)
-		c.buffer = c.buffer[:0]
-		return c.pendingSkips > 0
-	}
-
-	if len(c.responses) > c.pendingSkips {
-		c.responses = c.responses[c.pendingSkips:]
-		c.pendingSkips = 0
-		return false
-	}
-
-	c.pendingSkips -= len(c.responses)
-	c.responses = c.responses[:0]
-	return c.pendingSkips > 0
+	_ = "STUB: not implemented"
+	return false
 }
 
 // bufferResponse reads a single response and stores the result into the buffer
 // if the response is from an atomic response, it will check if the
 // response contains multiple records and store them all into the buffer
-func (c *Cursor) bufferNextResponse() error {
-	if c.closed {
-		return errCursorClosed
-	}
-	// If there are no responses, nothing to do
-	if len(c.responses) == 0 {
-		return nil
-	}
+func (c *Cursor) bufferNextResponse() error { _ = "STUB: not implemented"; return nil }
 
-	response := c.responses[0]
-	c.responses = c.responses[1:]
+// If there are no responses, nothing to do
 
-	var value interface{}
-	decoder := json.NewDecoder(bytes.NewBuffer(response))
-	if c.connOpts.UseJSONNumber {
-		decoder.UseNumber()
-	}
-	err := decoder.Decode(&value)
-	if err != nil {
-		return err
-	}
+// If response is an ATOM then try and convert to an array
 
-	value, err = recursivelyConvertPseudotype(value, c.opts)
-	if err != nil {
-		return err
-	}
-
-	// If response is an ATOM then try and convert to an array
-	if data, ok := value.([]interface{}); ok && c.isAtom {
-		c.buffer = append(c.buffer, data...)
-	} else if value == nil {
-		c.buffer = append(c.buffer, nil)
-	} else {
-		c.buffer = append(c.buffer, value)
-
-		// If this is the only value in the response and the response was an
-		// atom then set the single value flag
-		if c.isAtom {
-			c.isSingleValue = true
-		}
-	}
-	return nil
-}
+// If this is the only value in the response and the response was an
+// atom then set the single value flag

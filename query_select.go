@@ -1,13 +1,7 @@
 package rethinkdb
 
-import (
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
-)
-
 // DB references a database.
-func DB(args ...interface{}) Term {
-	return constructRootTerm("DB", p.Term_DB, args, map[string]interface{}{})
-}
+func DB(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // TableOpts contains the optional arguments for the Table term
 type TableOpts struct {
@@ -16,9 +10,7 @@ type TableOpts struct {
 	IdentifierFormat interface{} `rethinkdb:"identifier_format,omitempty"`
 }
 
-func (o TableOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o TableOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Table selects all documents in a table. This command can be chained with
 // other commands to do further processing on the data.
@@ -31,11 +23,8 @@ func (o TableOpts) toMap() map[string]interface{} {
 //     If set to uuid, then system tables will refer to servers, databases and tables
 //     by UUID rather than name. (This only has an effect when used with system tables.)
 func Table(name interface{}, optArgs ...TableOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructRootTerm("Table", p.Term_TABLE, []interface{}{name}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // Table selects all documents in a table. This command can be chained with
@@ -49,39 +38,31 @@ func Table(name interface{}, optArgs ...TableOpts) Term {
 //     If set to uuid, then system tables will refer to servers, databases and tables
 //     by UUID rather than name. (This only has an effect when used with system tables.)
 func (t Term) Table(name interface{}, optArgs ...TableOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "Table", p.Term_TABLE, []interface{}{name}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // Get gets a document by primary key. If nothing was found, RethinkDB will return a nil value.
-func (t Term) Get(args ...interface{}) Term {
-	return constructMethodTerm(t, "Get", p.Term_GET, args, map[string]interface{}{})
-}
+func (t Term) Get(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // GetAllOpts contains the optional arguments for the GetAll term
 type GetAllOpts struct {
 	Index interface{} `rethinkdb:"index,omitempty"`
 }
 
-func (o GetAllOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o GetAllOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // GetAll gets all documents where the given value matches the value of the primary
 // index. Multiple values can be passed this function if you want to select multiple
 // documents. If the documents you are fetching have composite keys then each
 // argument should be a slice. For more information see the examples.
-func (t Term) GetAll(keys ...interface{}) Term {
-	return constructMethodTerm(t, "GetAll", p.Term_GET_ALL, keys, map[string]interface{}{})
-}
+func (t Term) GetAll(keys ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // GetAllByIndex gets all documents where the given value matches the value of
 // the requested index.
 func (t Term) GetAllByIndex(index interface{}, keys ...interface{}) Term {
-	return constructMethodTerm(t, "GetAll", p.Term_GET_ALL, keys, map[string]interface{}{"index": index})
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // BetweenOpts contains the optional arguments for the Between term
@@ -91,9 +72,7 @@ type BetweenOpts struct {
 	RightBound interface{} `rethinkdb:"right_bound,omitempty"`
 }
 
-func (o BetweenOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o BetweenOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Between gets all documents between two keys. Accepts three optional arguments:
 // index, leftBound, and rightBound. If index is set to the name of a secondary
@@ -108,11 +87,8 @@ func (o BetweenOpts) toMap() map[string]interface{} {
 // will return all documents whose primary keys (or indexes) are less than the
 // specified upper key.
 func (t Term) Between(lowerKey, upperKey interface{}, optArgs ...BetweenOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "Between", p.Term_BETWEEN, []interface{}{lowerKey, upperKey}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // FilterOpts contains the optional arguments for the Filter term
@@ -120,9 +96,7 @@ type FilterOpts struct {
 	Default interface{} `rethinkdb:"default,omitempty"`
 }
 
-func (o FilterOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o FilterOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Filter gets all the documents for which the given predicate is true.
 //
@@ -133,9 +107,6 @@ func (o FilterOpts) toMap() map[string]interface{} {
 // Setting this optional argument to `r.error()` will cause any non-existence
 // errors to abort the filter.
 func (t Term) Filter(f interface{}, optArgs ...FilterOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "Filter", p.Term_FILTER, []interface{}{funcWrap(f)}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }

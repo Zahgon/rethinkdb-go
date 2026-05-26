@@ -1,11 +1,8 @@
 package reql_tests
 
 import (
-	"fmt"
 	"math"
-	"reflect"
 	"regexp"
-	"strings"
 	"time"
 
 	"github.com/stretchr/testify/suite"
@@ -14,190 +11,49 @@ import (
 )
 
 func maybeRun(query interface{}, session *r.Session, opts r.RunOpts) interface{} {
-	switch query := query.(type) {
-	case r.Term:
-		cursor, err := query.Run(session, opts)
-		if err != nil {
-			return err
-		}
-
-		switch cursor.Type() {
-		case "Cursor":
-			results, err := cursor.Interface()
-			if err != nil {
-				return err
-			}
-
-			return results
-		default:
-			// If this is a changefeed then return the cursor without attempting
-			// to read any documents
-			return cursor
-		}
-	default:
-		return query
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
+// If this is a changefeed then return the cursor without attempting
+// to read any documents
+
 func runAndAssert(suite suite.Suite, expected, v interface{}, session *r.Session, opts r.RunOpts) {
-	var cursor *r.Cursor
-	var err error
-
-	switch v := v.(type) {
-	case r.Term:
-		cursor, err = v.Run(session, opts)
-	case *r.Cursor:
-		cursor = v
-	case error:
-		err = v
-	}
-
-	assertExpected(suite, expected, cursor, err)
+	_ = "STUB: not implemented"
+	return
 }
 
 func fetchAndAssert(suite suite.Suite, expected, result interface{}, count int) {
-	switch v := expected.(type) {
-	case compare.Expected:
-		v.Fetch = true
-		v.FetchCount = count
-
-		expected = v
-	default:
-		expected = compare.Expected(compare.Expected{
-			Val:        v,
-			Fetch:      true,
-			FetchCount: count,
-		})
-	}
-
-	var cursor *r.Cursor
-	var err error
-
-	switch result := result.(type) {
-	case *r.Cursor:
-		cursor = result
-	case error:
-		err = result
-	}
-
-	assertExpected(suite, expected, cursor, err)
+	_ = "STUB: not implemented"
+	return
 }
 
-func maybeLen(v interface{}) interface{} {
-	switch v := v.(type) {
-	case *r.Cursor:
-		results := []interface{}{}
-		v.All(&results)
-		return len(results)
-	case []interface{}:
-		return len(v)
-	default:
-		return v
-	}
-}
+func maybeLen(v interface{}) interface{} { _ = "STUB: not implemented"; return nil }
 
 func assertExpected(suite suite.Suite, expected interface{}, obtainedCursor *r.Cursor, obtainedErr error) {
-	if expected == compare.AnythingIsFine {
-		suite.NoError(obtainedErr, "Query returned unexpected error")
-		return
-	}
-
-	switch expected := expected.(type) {
-	case Err:
-		expected.assert(suite, obtainedCursor, obtainedErr)
-	case compare.Expected:
-		assert(suite, expected, obtainedCursor, obtainedErr)
-	default:
-		assert(suite, compare.Expected{Val: expected}, obtainedCursor, obtainedErr)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func assert(suite suite.Suite, expected compare.Expected, obtainedCursor *r.Cursor, obtainedErr error) {
-	if !suite.NoError(obtainedErr, "Query returned unexpected error") {
-		return
-	}
-
-	expectedVal := reflect.ValueOf(expected.Val)
-
-	// If expected value is nil then ensure cursor is nil (assume that an
-	// invalid reflect value is because expected value is nil)
-	if !expectedVal.IsValid() || (expectedVal.Kind() == reflect.Ptr && expectedVal.IsNil()) {
-		suite.True(obtainedCursor.IsNil(), "Expected nil cursor")
-		return
-	}
-
-	expectedType := expectedVal.Type()
-	expectedKind := expectedType.Kind()
-
-	if expectedKind == reflect.Array || expectedKind == reflect.Slice || expected.Fetch {
-		if expectedType.Elem().Kind() == reflect.Uint8 {
-			// Decode byte slices slightly differently
-			var obtained = []byte{}
-			err := obtainedCursor.One(&obtained)
-			suite.NoError(err, "Error returned when reading query response")
-			compare.Assert(suite.T(), expected, obtained)
-		} else {
-			var obtained = []interface{}{}
-			if expected.Fetch {
-				var v interface{}
-				for obtainedCursor.Next(&v) {
-					obtained = append(obtained, v)
-
-					if expected.FetchCount != 0 && len(obtained) >= expected.FetchCount {
-						break
-					}
-				}
-				suite.NoError(obtainedCursor.Err(), "Error returned when reading query response")
-			} else {
-				err := obtainedCursor.All(&obtained)
-				suite.NoError(err, "Error returned when reading query response")
-			}
-
-			compare.Assert(suite.T(), expected, obtained)
-		}
-	} else if expectedKind == reflect.Map {
-		var obtained map[string]interface{}
-		err := obtainedCursor.One(&obtained)
-		suite.NoError(err, "Error returned when reading query response")
-		compare.Assert(suite.T(), expected, obtained)
-	} else {
-		var obtained interface{}
-		err := obtainedCursor.One(&obtained)
-		suite.NoError(err, "Error returned when reading query response")
-		compare.Assert(suite.T(), expected, obtained)
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
-func int_cmp(i int) int {
-	return i
-}
+// If expected value is nil then ensure cursor is nil (assume that an
+// invalid reflect value is because expected value is nil)
 
-func float_cmp(i float64) float64 {
-	return i
-}
+// Decode byte slices slightly differently
 
-func arrlen(length int, vs ...interface{}) []interface{} {
-	var v interface{} = compare.AnythingIsFine
-	if len(vs) == 1 {
-		v = vs[0]
-	}
+func int_cmp(i int) int { _ = "STUB: not implemented"; return 0 }
 
-	arr := make([]interface{}, length)
-	for i := 0; i < length; i++ {
-		arr[i] = v
-	}
-	return arr
-}
+func float_cmp(i float64) float64 { _ = "STUB: not implemented"; return 0 }
 
-func str(v interface{}) string {
-	return fmt.Sprintf("%v", v)
-}
+func arrlen(length int, vs ...interface{}) []interface{} { _ = "STUB: not implemented"; return nil }
 
-func wait(s int) interface{} {
-	time.Sleep(time.Duration(s) * time.Second)
+func str(v interface{}) string { _ = "STUB: not implemented"; return "" }
 
-	return nil
-}
+func wait(s int) interface{} { _ = "STUB: not implemented"; return nil }
 
 type Err struct {
 	Type    string
@@ -208,43 +64,15 @@ type Err struct {
 var exceptionRegex = regexp.MustCompile("^(?P<message>[^\n]*?)((?: in:)?\n|\nFailed assertion:)(?s).*$")
 
 func (expected Err) assert(suite suite.Suite, obtainerCursor *r.Cursor, obtainedErr error) {
+	_ = "STUB: not implemented"
 	// If the error is nil then attempt to read from the cursor and see if an
 	// error is returned
-	if obtainedErr == nil {
-		var res []interface{}
-		obtainedErr = obtainerCursor.All(&res)
-	}
-
-	if !suite.Error(obtainedErr) {
-		return
-	}
-
-	obtainedType := reflect.TypeOf(obtainedErr).String()
-	obtainedMessage := strings.TrimPrefix(obtainedErr.Error(), "rethinkdb: ")
-	obtainedMessage = exceptionRegex.ReplaceAllString(obtainedMessage, "${message}")
-
-	suite.Equal(expected.Type, obtainedType)
-	if expected.Regex != "" {
-		suite.Regexp(expected.Regex, obtainedMessage)
-	}
-	if expected.Message != "" {
-		suite.Equal(expected.Message, obtainedMessage)
-	}
+	return
 }
 
-func err(errType, message string) Err {
-	return Err{
-		Type:    "rethinkdb.RQL" + errType[4:],
-		Message: message,
-	}
-}
+func err(errType, message string) Err { _ = "STUB: not implemented"; return *new(Err) }
 
-func err_regex(errType, expr string) Err {
-	return Err{
-		Type:  "rethinkdb.RQL" + errType[4:],
-		Regex: expr,
-	}
-}
+func err_regex(errType, expr string) Err { _ = "STUB: not implemented"; return *new(Err) }
 
 var Ast = struct {
 	RqlTzinfo     func(tz string) *time.Location
@@ -264,13 +92,9 @@ var Ast = struct {
 	time.Now,
 }
 
-func UTCTimeZone() *time.Location {
-	return time.UTC
-}
+func UTCTimeZone() *time.Location { _ = "STUB: not implemented"; return nil }
 
-func PacificTimeZone() *time.Location {
-	return Ast.RqlTzinfo("-07:00")
-}
+func PacificTimeZone() *time.Location { _ = "STUB: not implemented"; return nil }
 
 var FloatInfo = struct {
 	Min, Max float64

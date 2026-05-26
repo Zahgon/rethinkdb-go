@@ -1,150 +1,76 @@
 package encoding
 
 import (
-	"encoding/base64"
-	"fmt"
-	"math"
 	"reflect"
-	"time"
 )
 
 // newTypeEncoder constructs an encoderFunc for a type.
 // The returned encoder only checks CanAddr when allowAddr is true.
 func newTypeEncoder(t reflect.Type, allowAddr bool) encoderFunc {
-	if t.Implements(marshalerType) {
-		return marshalerEncoder
-	}
-	if t.Kind() != reflect.Ptr && allowAddr {
-		if reflect.PointerTo(t).Implements(marshalerType) {
-			return newCondAddrEncoder(addrMarshalerEncoder, newTypeEncoder(t, false))
-		}
-	}
-
-	// Check for pseudo-types first
-	switch t {
-	case timeType:
-		return timePseudoTypeEncoder
-	}
-
-	switch t.Kind() {
-	case reflect.Bool:
-		return boolEncoder
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		return intEncoder
-	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
-		return uintEncoder
-	case reflect.Float32:
-		return float32Encoder
-	case reflect.Float64:
-		return floatEncoder
-	case reflect.String:
-		return stringEncoder
-	case reflect.Interface:
-		return interfaceEncoder
-	case reflect.Struct:
-		return newStructEncoder(t)
-	case reflect.Map:
-		return newMapEncoder(t)
-	case reflect.Slice:
-		return newSliceEncoder(t)
-	case reflect.Array:
-		return newArrayEncoder(t)
-	case reflect.Ptr:
-		return newPtrEncoder(t)
-	case reflect.Func:
-		// functions are a special case as they can be used internally for
-		// optional arguments. Just return the raw function, if somebody tries
-		// to pass a function to the database the JSON marshaller will catch this
-		// anyway.
-		return funcEncoder
-	default:
-		return unsupportedTypeEncoder
-	}
+	_ = "STUB: not implemented"
+	return *new(encoderFunc)
 }
 
+// Check for pseudo-types first
+
+// functions are a special case as they can be used internally for
+// optional arguments. Just return the raw function, if somebody tries
+// to pass a function to the database the JSON marshaller will catch this
+// anyway.
+
 func invalidValueEncoder(v reflect.Value) (interface{}, error) {
+	_ = "STUB: not implemented"
 	return nil, nil
 }
 
 func doNothingEncoder(v reflect.Value) (interface{}, error) {
-	return v.Interface(), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func marshalerEncoder(v reflect.Value) (interface{}, error) {
-	if v.Kind() == reflect.Ptr && v.IsNil() {
-		return nil, nil
-	}
-	m := v.Interface().(Marshaler)
-	ev, err := m.MarshalRQL()
-	if err != nil {
-		return nil, &MarshalerError{v.Type(), err}
-	}
-
-	return ev, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func addrMarshalerEncoder(v reflect.Value) (interface{}, error) {
-	va := v.Addr()
-	if va.IsNil() {
-		return nil, nil
-	}
-	m := va.Interface().(Marshaler)
-	ev, err := m.MarshalRQL()
-	if err != nil {
-		return nil, &MarshalerError{v.Type(), err}
-	}
-
-	return ev, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func boolEncoder(v reflect.Value) (interface{}, error) {
-	if v.Bool() {
-		return true, nil
-	} else {
-		return false, nil
-	}
-}
+func boolEncoder(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func intEncoder(v reflect.Value) (interface{}, error) {
-	return v.Int(), nil
-}
+func intEncoder(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func uintEncoder(v reflect.Value) (interface{}, error) {
-	return v.Uint(), nil
-}
+func uintEncoder(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func floatEncoder(v reflect.Value) (interface{}, error) {
-	return v.Float(), nil
-}
+func floatEncoder(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
 func float32Encoder(v reflect.Value) (interface{}, error) {
-	return float32(v.Float()), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func stringEncoder(v reflect.Value) (interface{}, error) {
-	return v.String(), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func interfaceEncoder(v reflect.Value) (interface{}, error) {
-	if v.IsNil() {
-		return nil, nil
-	}
-	return encode(v.Elem())
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func funcEncoder(v reflect.Value) (interface{}, error) {
-	if v.IsNil() {
-		return nil, nil
-	}
-	return v.Interface(), nil
-}
+func funcEncoder(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
 func asStringEncoder(v reflect.Value) (interface{}, error) {
-	return fmt.Sprintf("%v", v.Interface()), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func unsupportedTypeEncoder(v reflect.Value) (interface{}, error) {
-	return nil, &UnsupportedTypeError{v.Type()}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type structEncoder struct {
@@ -153,96 +79,34 @@ type structEncoder struct {
 }
 
 func (se *structEncoder) encode(v reflect.Value) (interface{}, error) {
-	m := make(map[string]interface{})
-	for i, f := range se.fields {
-		fv := fieldByIndex(v, f.index)
-		if !fv.IsValid() || f.omitEmpty && se.isEmptyValue(fv) {
-			continue
-		}
-
-		encField, err := se.fieldEncs[i](fv)
-		if err != nil {
-			return nil, err
-		}
-
-		// If this field is a referenced field then attempt to extract the value.
-		if f.reference {
-			// Override the encoded field with the referenced field
-			encField = getReferenceField(f, v, encField)
-		}
-
-		if f.compound {
-			compoundField, ok := m[f.name].([]interface{})
-			if !ok {
-				compoundField = make([]interface{}, f.compoundIndex+1)
-			} else if len(compoundField) < f.compoundIndex+1 {
-				tmp := make([]interface{}, f.compoundIndex+1)
-				copy(tmp, compoundField)
-				compoundField = tmp
-			}
-
-			compoundField[f.compoundIndex] = encField
-			encField = compoundField
-		}
-
-		m[f.name] = encField
-	}
-
-	return m, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func getReferenceField(f field, v reflect.Value, encField interface{}) interface{} {
-	refName := f.name
-	if f.refName != "" {
-		refName = f.refName
-	}
+// If this field is a referenced field then attempt to extract the value.
 
-	encFields, isArray := encField.([]interface{})
-	if isArray {
-		refVals := make([]interface{}, len(encFields))
-		for i, e := range encFields {
-			refVals[i] = extractValue(e, v, f.name, refName)
-		}
-		return refVals
-	}
-	refVal := extractValue(encField, v, f.name, refName)
-	return refVal
+// Override the encoded field with the referenced field
+
+func getReferenceField(f field, v reflect.Value, encField interface{}) interface{} {
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func extractValue(encField interface{}, v reflect.Value, name string, refName string) interface{} {
+	_ = "STUB: not implemented"
 	// referenced fields can only handle maps so return an error if the
 	// encoded field is of a different type
-	m, ok := encField.(map[string]interface{})
-	if !ok {
-		err := fmt.Errorf("Error refing field %s in %s, expected object but got %t", refName, name, encField)
-		panic(&MarshalerError{v.Type(), err})
-	}
-	refVal, ok := m[refName]
-	if !ok {
-		err := fmt.Errorf("Error refing field %s in %s, could not find referenced field", refName, name)
-		panic(&MarshalerError{v.Type(), err})
-	}
-	return refVal
+	return nil
 }
 
 func (se *structEncoder) isEmptyValue(v reflect.Value) bool {
-	if v.Type() == timeType {
-		return v.Interface().(time.Time) == time.Time{}
-	}
-
-	return isEmptyValue(v)
+	_ = "STUB: not implemented"
+	return false
 }
 
 func newStructEncoder(t reflect.Type) encoderFunc {
-	fields := cachedTypeFields(t)
-	se := &structEncoder{
-		fields:    fields,
-		fieldEncs: make([]encoderFunc, len(fields)),
-	}
-	for i, f := range fields {
-		se.fieldEncs[i] = typeEncoder(typeByIndex(t, f.index))
-	}
-	return se.encode
+	_ = "STUB: not implemented"
+	return *new(encoderFunc)
 }
 
 type mapEncoder struct {
@@ -250,49 +114,11 @@ type mapEncoder struct {
 }
 
 func (me *mapEncoder) encode(v reflect.Value) (interface{}, error) {
-	if v.IsNil() {
-		return nil, nil
-	}
-
-	m := make(map[string]interface{})
-
-	for _, k := range v.MapKeys() {
-		encV, err := me.elemEnc(v.MapIndex(k))
-		if err != nil {
-			return nil, err
-		}
-		encK, err := me.keyEnc(k)
-		if err != nil {
-			return nil, err
-		}
-		m[encK.(string)] = encV
-	}
-
-	return m, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func newMapEncoder(t reflect.Type) encoderFunc {
-	var keyEnc encoderFunc
-	switch t.Key().Kind() {
-	case reflect.Bool:
-		keyEnc = asStringEncoder
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		keyEnc = asStringEncoder
-	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64, reflect.Uintptr:
-		keyEnc = asStringEncoder
-	case reflect.Float32, reflect.Float64:
-		keyEnc = asStringEncoder
-	case reflect.String:
-		keyEnc = stringEncoder
-	case reflect.Interface:
-		keyEnc = asStringEncoder
-	default:
-		return unsupportedTypeEncoder
-	}
-
-	me := &mapEncoder{keyEnc, typeEncoder(t.Elem())}
-	return me.encode
-}
+func newMapEncoder(t reflect.Type) encoderFunc { _ = "STUB: not implemented"; return *new(encoderFunc) }
 
 // sliceEncoder just wraps an arrayEncoder, checking to make sure the value isn't nil.
 type sliceEncoder struct {
@@ -300,19 +126,14 @@ type sliceEncoder struct {
 }
 
 func (se *sliceEncoder) encode(v reflect.Value) (interface{}, error) {
-	if v.IsNil() {
-		return []interface{}(nil), nil
-	}
-	return se.arrayEnc(v)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func newSliceEncoder(t reflect.Type) encoderFunc {
+	_ = "STUB: not implemented"
 	// Byte slices get special treatment; arrays don't.
-	if t.Elem().Kind() == reflect.Uint8 {
-		return encodeByteSlice
-	}
-	enc := &sliceEncoder{newArrayEncoder(t)}
-	return enc.encode
+	return *new(encoderFunc)
 }
 
 type arrayEncoder struct {
@@ -320,26 +141,13 @@ type arrayEncoder struct {
 }
 
 func (ae *arrayEncoder) encode(v reflect.Value) (interface{}, error) {
-	n := v.Len()
-
-	a := make([]interface{}, n)
-	for i := 0; i < n; i++ {
-		var err error
-		a[i], err = ae.elemEnc(v.Index(i))
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	return a, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func newArrayEncoder(t reflect.Type) encoderFunc {
-	if t.Elem().Kind() == reflect.Uint8 {
-		return encodeByteArray
-	}
-	enc := &arrayEncoder{typeEncoder(t.Elem())}
-	return enc.encode
+	_ = "STUB: not implemented"
+	return *new(encoderFunc)
 }
 
 type ptrEncoder struct {
@@ -347,85 +155,47 @@ type ptrEncoder struct {
 }
 
 func (pe *ptrEncoder) encode(v reflect.Value) (interface{}, error) {
-	if v.IsNil() {
-		return nil, nil
-	}
-	return pe.elemEnc(v.Elem())
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func newPtrEncoder(t reflect.Type) encoderFunc {
-	enc := &ptrEncoder{typeEncoder(t.Elem())}
-	return enc.encode
-}
+func newPtrEncoder(t reflect.Type) encoderFunc { _ = "STUB: not implemented"; return *new(encoderFunc) }
 
 type condAddrEncoder struct {
 	canAddrEnc, elseEnc encoderFunc
 }
 
 func (ce *condAddrEncoder) encode(v reflect.Value) (interface{}, error) {
-	if v.CanAddr() {
-		return ce.canAddrEnc(v)
-	} else {
-		return ce.elseEnc(v)
-	}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // newCondAddrEncoder returns an encoder that checks whether its value
 // CanAddr and delegates to canAddrEnc if so, else to elseEnc.
 func newCondAddrEncoder(canAddrEnc, elseEnc encoderFunc) encoderFunc {
-	enc := &condAddrEncoder{canAddrEnc: canAddrEnc, elseEnc: elseEnc}
-	return enc.encode
+	_ = "STUB: not implemented"
+	return *new(encoderFunc)
 }
 
 // Pseudo-type encoders
 
 // Encode a time.Time value to the TIME RQL type
 func timePseudoTypeEncoder(v reflect.Value) (interface{}, error) {
-	t := v.Interface().(time.Time)
-
-	timeVal := float64(t.UnixNano()) / float64(time.Second)
-
-	// use seconds-since-epoch precision if time.Time `t`
-	// is before the oldest nanosecond time
-	if t.Before(time.Unix(0, math.MinInt64)) {
-		timeVal = float64(t.Unix())
-	}
-
-	return map[string]interface{}{
-		"$reql_type$": "TIME",
-		"epoch_time":  timeVal,
-		"timezone":    t.Format("-07:00"),
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// use seconds-since-epoch precision if time.Time `t`
+// is before the oldest nanosecond time
 
 // Encode a byte slice to the BINARY RQL type
 func encodeByteSlice(v reflect.Value) (interface{}, error) {
-	var b []byte
-	if !v.IsNil() {
-		b = v.Bytes()
-	}
-
-	dst := make([]byte, base64.StdEncoding.EncodedLen(len(b)))
-	base64.StdEncoding.Encode(dst, b)
-
-	return map[string]interface{}{
-		"$reql_type$": "BINARY",
-		"data":        string(dst),
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Encode a byte array to the BINARY RQL type
 func encodeByteArray(v reflect.Value) (interface{}, error) {
-	b := make([]byte, v.Len())
-	for i := 0; i < v.Len(); i++ {
-		b[i] = v.Index(i).Interface().(byte)
-	}
-
-	dst := make([]byte, base64.StdEncoding.EncodedLen(len(b)))
-	base64.StdEncoding.Encode(dst, b)
-
-	return map[string]interface{}{
-		"$reql_type$": "BINARY",
-		"data":        string(dst),
-	}, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

@@ -5,51 +5,35 @@ import (
 )
 
 // Now returns a time object representing the current time in UTC
-func Now(args ...interface{}) Term {
-	return constructRootTerm("Now", p.Term_NOW, args, map[string]interface{}{})
-}
+func Now(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Time creates a time object for a specific time
-func Time(args ...interface{}) Term {
-	return constructRootTerm("Time", p.Term_TIME, args, map[string]interface{}{})
-}
+func Time(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // EpochTime returns a time object based on seconds since epoch
-func EpochTime(args ...interface{}) Term {
-	return constructRootTerm("EpochTime", p.Term_EPOCH_TIME, args, map[string]interface{}{})
-}
+func EpochTime(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // ISO8601Opts contains the optional arguments for the ISO8601 term
 type ISO8601Opts struct {
 	DefaultTimezone interface{} `rethinkdb:"default_timezone,omitempty"`
 }
 
-func (o ISO8601Opts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o ISO8601Opts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // ISO8601 returns a time object based on an ISO8601 formatted date-time string
 func ISO8601(date interface{}, optArgs ...ISO8601Opts) Term {
-
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructRootTerm("ISO8601", p.Term_ISO8601, []interface{}{date}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // InTimezone returns a new time object with a different time zone. While the
 // time stays the same, the results returned by methods such as hours() will
 // change since they take the timezone into account. The timezone argument
 // has to be of the ISO 8601 format.
-func (t Term) InTimezone(args ...interface{}) Term {
-	return constructMethodTerm(t, "InTimezone", p.Term_IN_TIMEZONE, args, map[string]interface{}{})
-}
+func (t Term) InTimezone(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Timezone returns the timezone of the time object
-func (t Term) Timezone(args ...interface{}) Term {
-	return constructMethodTerm(t, "Timezone", p.Term_TIMEZONE, args, map[string]interface{}{})
-}
+func (t Term) Timezone(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // DuringOpts contains the optional arguments for the During term
 type DuringOpts struct {
@@ -57,88 +41,59 @@ type DuringOpts struct {
 	RightBound interface{} `rethinkdb:"right_bound,omitempty"`
 }
 
-func (o DuringOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o DuringOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // During returns true if a time is between two other times
 // (by default, inclusive for the start, exclusive for the end).
 func (t Term) During(startTime, endTime interface{}, optArgs ...DuringOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "During", p.Term_DURING, []interface{}{startTime, endTime}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // Date returns a new time object only based on the day, month and year
 // (ie. the same day at 00:00).
-func (t Term) Date(args ...interface{}) Term {
-	return constructMethodTerm(t, "Date", p.Term_DATE, args, map[string]interface{}{})
-}
+func (t Term) Date(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // TimeOfDay returns the number of seconds elapsed since the beginning of the
 // day stored in the time object.
-func (t Term) TimeOfDay(args ...interface{}) Term {
-	return constructMethodTerm(t, "TimeOfDay", p.Term_TIME_OF_DAY, args, map[string]interface{}{})
-}
+func (t Term) TimeOfDay(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Year returns the year of a time object.
-func (t Term) Year(args ...interface{}) Term {
-	return constructMethodTerm(t, "Year", p.Term_YEAR, args, map[string]interface{}{})
-}
+func (t Term) Year(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Month returns the month of a time object as a number between 1 and 12.
 // For your convenience, the terms r.January(), r.February() etc. are
 // defined and map to the appropriate integer.
-func (t Term) Month(args ...interface{}) Term {
-	return constructMethodTerm(t, "Month", p.Term_MONTH, args, map[string]interface{}{})
-}
+func (t Term) Month(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Day return the day of a time object as a number between 1 and 31.
-func (t Term) Day(args ...interface{}) Term {
-	return constructMethodTerm(t, "Day", p.Term_DAY, args, map[string]interface{}{})
-}
+func (t Term) Day(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // DayOfWeek returns the day of week of a time object as a number between
 // 1 and 7 (following ISO 8601 standard). For your convenience,
 // the terms r.Monday(), r.Tuesday() etc. are defined and map to
 // the appropriate integer.
-func (t Term) DayOfWeek(args ...interface{}) Term {
-	return constructMethodTerm(t, "DayOfWeek", p.Term_DAY_OF_WEEK, args, map[string]interface{}{})
-}
+func (t Term) DayOfWeek(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // DayOfYear returns the day of the year of a time object as a number between
 // 1 and 366 (following ISO 8601 standard).
-func (t Term) DayOfYear(args ...interface{}) Term {
-	return constructMethodTerm(t, "DayOfYear", p.Term_DAY_OF_YEAR, args, map[string]interface{}{})
-}
+func (t Term) DayOfYear(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Hours returns the hour in a time object as a number between 0 and 23.
-func (t Term) Hours(args ...interface{}) Term {
-	return constructMethodTerm(t, "Hours", p.Term_HOURS, args, map[string]interface{}{})
-}
+func (t Term) Hours(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Minutes returns the minute in a time object as a number between 0 and 59.
-func (t Term) Minutes(args ...interface{}) Term {
-	return constructMethodTerm(t, "Minutes", p.Term_MINUTES, args, map[string]interface{}{})
-}
+func (t Term) Minutes(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Seconds returns the seconds in a time object as a number between 0 and
 // 59.999 (double precision).
-func (t Term) Seconds(args ...interface{}) Term {
-	return constructMethodTerm(t, "Seconds", p.Term_SECONDS, args, map[string]interface{}{})
-}
+func (t Term) Seconds(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // ToISO8601 converts a time object to its iso 8601 format.
-func (t Term) ToISO8601(args ...interface{}) Term {
-	return constructMethodTerm(t, "ToISO8601", p.Term_TO_ISO8601, args, map[string]interface{}{})
-}
+func (t Term) ToISO8601(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // ToEpochTime converts a time object to its epoch time.
-func (t Term) ToEpochTime(args ...interface{}) Term {
-	return constructMethodTerm(t, "ToEpochTime", p.Term_TO_EPOCH_TIME, args, map[string]interface{}{})
-}
+func (t Term) ToEpochTime(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 var (
 	// Days

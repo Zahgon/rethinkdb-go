@@ -1,60 +1,36 @@
 package rethinkdb
 
-import (
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
-)
-
 // Rethinkdb proposal: https://github.com/rethinkdb/rethinkdb/pull/6534
 
 // Or performs a bitwise And.
-func (t Term) BitAnd(args ...interface{}) Term {
-	return constructMethodTerm(t, "BitAnd", p.Term_BIT_AND, args, map[string]interface{}{})
-}
+func (t Term) BitAnd(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise And.
-func BitAnd(args ...interface{}) Term {
-	return constructRootTerm("BitAnd", p.Term_BIT_AND, args, map[string]interface{}{})
-}
+func BitAnd(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise Or.
-func (t Term) BitOr(args ...interface{}) Term {
-	return constructMethodTerm(t, "BitOr", p.Term_BIT_OR, args, map[string]interface{}{})
-}
+func (t Term) BitOr(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise Or.
-func BitOr(args ...interface{}) Term {
-	return constructRootTerm("BitOr", p.Term_BIT_OR, args, map[string]interface{}{})
-}
+func BitOr(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise XOR.
-func (t Term) BitXor(args ...interface{}) Term {
-	return constructMethodTerm(t, "BitXor", p.Term_BIT_XOR, args, map[string]interface{}{})
-}
+func (t Term) BitXor(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise XOR.
-func BitXor(args ...interface{}) Term {
-	return constructRootTerm("BitXor", p.Term_BIT_XOR, args, map[string]interface{}{})
-}
+func BitXor(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise complement.
-func (t Term) BitNot() Term {
-	return constructMethodTerm(t, "BitNot", p.Term_BIT_NOT, []interface{}{}, map[string]interface{}{})
-}
+func (t Term) BitNot() Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise complement.
-func BitNot(arg interface{}) Term {
-	return constructRootTerm("BitNot", p.Term_BIT_NOT, []interface{}{arg}, map[string]interface{}{})
-}
+func BitNot(arg interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise shift arithmetic left.
-func (t Term) BitSal(args ...interface{}) Term {
-	return constructMethodTerm(t, "BitSal", p.Term_BIT_SAL, args, map[string]interface{}{})
-}
+func (t Term) BitSal(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise shift arithmetic left.
-func BitSal(args ...interface{}) Term {
-	return constructRootTerm("BitSal", p.Term_BIT_SAL, args, map[string]interface{}{})
-}
+func BitSal(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 //// Or performs a bitwise left shift.
 //func (t Term) BitShl(args ...interface{}) Term {
@@ -67,14 +43,10 @@ func BitSal(args ...interface{}) Term {
 //}
 
 // Or performs a bitwise shift arithmetic right.
-func (t Term) BitSar(args ...interface{}) Term {
-	return constructMethodTerm(t, "BitSar", p.Term_BIT_SAR, args, map[string]interface{}{})
-}
+func (t Term) BitSar(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a bitwise shift arithmetic right.
-func BitSar(args ...interface{}) Term {
-	return constructRootTerm("BitSar", p.Term_BIT_SAR, args, map[string]interface{}{})
-}
+func BitSar(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 //// Or performs a bitwise right shift.
 //func (t Term) BitShr(args ...interface{}) Term {

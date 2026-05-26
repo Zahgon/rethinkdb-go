@@ -2,29 +2,18 @@ package rethinkdb
 
 import (
 	"context"
-	"io"
 )
 
 // Write 'data' to conn
-func (c *Connection) writeData(data []byte) error {
-	_, err := c.Conn.Write(data[:])
-
-	return err
-}
+func (c *Connection) writeData(data []byte) error { _ = "STUB: not implemented"; return nil }
 
 func (c *Connection) read(buf []byte) (total int, err error) {
-	return io.ReadFull(c.Conn, buf)
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 func (c *Connection) contextFromConnectionOpts() context.Context {
+	_ = "STUB: not implemented"
 	// back compatibility
-	min := c.opts.ReadTimeout
-	if c.opts.WriteTimeout < min {
-		min = c.opts.WriteTimeout
-	}
-	if min == 0 {
-		return context.Background()
-	}
-	ctx, _ := context.WithTimeout(context.Background(), min)
-	return ctx
+	return *new(context.Context)
 }

@@ -3,9 +3,7 @@
 package encoding
 
 import (
-	"errors"
 	"reflect"
-	"runtime"
 	"sync"
 )
 
@@ -16,67 +14,24 @@ type encoderFunc func(v reflect.Value) (interface{}, error)
 // Encode  traverses the value v recursively and looks for structs. If a struct
 // is found then it is checked for tagged fields and convert to
 // map[string]interface{}
-func Encode(v interface{}) (ev interface{}, err error) {
-	defer func() {
-		if r := recover(); r != nil {
-			if _, ok := r.(runtime.Error); ok {
-				panic(r)
-			}
-			if v, ok := r.(string); ok {
-				err = errors.New(v)
-			} else {
-				err = r.(error)
-			}
-		}
-	}()
+func Encode(v interface{}) (ev interface{}, err error) { _ = "STUB: not implemented"; return nil, nil }
 
-	return encode(reflect.ValueOf(v))
-}
-
-func encode(v reflect.Value) (interface{}, error) {
-	return valueEncoder(v)(v)
-}
+func encode(v reflect.Value) (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
 var encoderCache struct {
 	sync.RWMutex
 	m map[reflect.Type]encoderFunc
 }
 
-func valueEncoder(v reflect.Value) encoderFunc {
-	if !v.IsValid() {
-		return invalidValueEncoder
-	}
-	return typeEncoder(v.Type())
-}
+func valueEncoder(v reflect.Value) encoderFunc { _ = "STUB: not implemented"; return *new(encoderFunc) }
 
-func typeEncoder(t reflect.Type) encoderFunc {
-	encoderCache.RLock()
-	f := encoderCache.m[t]
-	encoderCache.RUnlock()
-	if f != nil {
-		return f
-	}
+func typeEncoder(t reflect.Type) encoderFunc { _ = "STUB: not implemented"; return *new(encoderFunc) }
 
-	// To deal with recursive types, populate the map with an
-	// indirect func before we build it. This type waits on the
-	// real func (f) to
-	//  be ready and then calls it.  This indirect
-	// func is only used for recursive types.
-	encoderCache.Lock()
-	var wg sync.WaitGroup
-	wg.Add(1)
-	encoderCache.m[t] = func(v reflect.Value) (interface{}, error) {
-		wg.Wait()
-		return f(v)
-	}
-	encoderCache.Unlock()
+// To deal with recursive types, populate the map with an
+// indirect func before we build it. This type waits on the
+// real func (f) to
+//  be ready and then calls it.  This indirect
+// func is only used for recursive types.
 
-	// Compute fields without lock.
-	// Might duplicate effort but won't hold other computations back.
-	f = newTypeEncoder(t, true)
-	wg.Done()
-	encoderCache.Lock()
-	encoderCache.m[t] = f
-	encoderCache.Unlock()
-	return f
-}
+// Compute fields without lock.
+// Might duplicate effort but won't hold other computations back.

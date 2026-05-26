@@ -3,9 +3,13 @@
 
 package ql2
 
-import proto "github.com/golang/protobuf/proto"
-import fmt "fmt"
-import math "math"
+import (
+	fmt "fmt"
+
+	proto "github.com/golang/protobuf/proto"
+
+	math "math"
+)
 
 // Reference imports to suppress errors if they are not otherwise used.
 var _ = proto.Marshal
@@ -46,24 +50,18 @@ var VersionDummy_Version_value = map[string]int32{
 	"V1_0": 885177795,
 }
 
-func (x VersionDummy_Version) Enum() *VersionDummy_Version {
-	p := new(VersionDummy_Version)
-	*p = x
-	return p
-}
-func (x VersionDummy_Version) String() string {
-	return proto.EnumName(VersionDummy_Version_name, int32(x))
-}
+func (x VersionDummy_Version) Enum() *VersionDummy_Version { _ = "STUB: not implemented"; return nil }
+
+func (x VersionDummy_Version) String() string { _ = "STUB: not implemented"; return "" }
+
 func (x *VersionDummy_Version) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(VersionDummy_Version_value, data, "VersionDummy_Version")
-	if err != nil {
-		return err
-	}
-	*x = VersionDummy_Version(value)
+	_ = "STUB: not implemented"
 	return nil
 }
+
 func (VersionDummy_Version) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{0, 0}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // The protocol to use after the handshake, specified in V0_3
@@ -83,24 +81,18 @@ var VersionDummy_Protocol_value = map[string]int32{
 	"JSON":     2120839367,
 }
 
-func (x VersionDummy_Protocol) Enum() *VersionDummy_Protocol {
-	p := new(VersionDummy_Protocol)
-	*p = x
-	return p
-}
-func (x VersionDummy_Protocol) String() string {
-	return proto.EnumName(VersionDummy_Protocol_name, int32(x))
-}
+func (x VersionDummy_Protocol) Enum() *VersionDummy_Protocol { _ = "STUB: not implemented"; return nil }
+
+func (x VersionDummy_Protocol) String() string { _ = "STUB: not implemented"; return "" }
+
 func (x *VersionDummy_Protocol) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(VersionDummy_Protocol_value, data, "VersionDummy_Protocol")
-	if err != nil {
-		return err
-	}
-	*x = VersionDummy_Protocol(value)
+	_ = "STUB: not implemented"
 	return nil
 }
+
 func (VersionDummy_Protocol) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{0, 1}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type Query_QueryType int32
@@ -129,25 +121,13 @@ var Query_QueryType_value = map[string]int32{
 	"SERVER_INFO":  5,
 }
 
-func (x Query_QueryType) Enum() *Query_QueryType {
-	p := new(Query_QueryType)
-	*p = x
-	return p
-}
-func (x Query_QueryType) String() string {
-	return proto.EnumName(Query_QueryType_name, int32(x))
-}
-func (x *Query_QueryType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Query_QueryType_value, data, "Query_QueryType")
-	if err != nil {
-		return err
-	}
-	*x = Query_QueryType(value)
-	return nil
-}
-func (Query_QueryType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{1, 0}
-}
+func (x Query_QueryType) Enum() *Query_QueryType { _ = "STUB: not implemented"; return nil }
+
+func (x Query_QueryType) String() string { _ = "STUB: not implemented"; return "" }
+
+func (x *Query_QueryType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (Query_QueryType) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 type Frame_FrameType int32
 
@@ -165,25 +145,13 @@ var Frame_FrameType_value = map[string]int32{
 	"OPT": 2,
 }
 
-func (x Frame_FrameType) Enum() *Frame_FrameType {
-	p := new(Frame_FrameType)
-	*p = x
-	return p
-}
-func (x Frame_FrameType) String() string {
-	return proto.EnumName(Frame_FrameType_name, int32(x))
-}
-func (x *Frame_FrameType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Frame_FrameType_value, data, "Frame_FrameType")
-	if err != nil {
-		return err
-	}
-	*x = Frame_FrameType(value)
-	return nil
-}
-func (Frame_FrameType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{2, 0}
-}
+func (x Frame_FrameType) Enum() *Frame_FrameType { _ = "STUB: not implemented"; return nil }
+
+func (x Frame_FrameType) String() string { _ = "STUB: not implemented"; return "" }
+
+func (x *Frame_FrameType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (Frame_FrameType) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 type Response_ResponseType int32
 
@@ -229,24 +197,18 @@ var Response_ResponseType_value = map[string]int32{
 	"RUNTIME_ERROR":    18,
 }
 
-func (x Response_ResponseType) Enum() *Response_ResponseType {
-	p := new(Response_ResponseType)
-	*p = x
-	return p
-}
-func (x Response_ResponseType) String() string {
-	return proto.EnumName(Response_ResponseType_name, int32(x))
-}
+func (x Response_ResponseType) Enum() *Response_ResponseType { _ = "STUB: not implemented"; return nil }
+
+func (x Response_ResponseType) String() string { _ = "STUB: not implemented"; return "" }
+
 func (x *Response_ResponseType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Response_ResponseType_value, data, "Response_ResponseType")
-	if err != nil {
-		return err
-	}
-	*x = Response_ResponseType(value)
+	_ = "STUB: not implemented"
 	return nil
 }
+
 func (Response_ResponseType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{4, 0}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // If `ResponseType` is `RUNTIME_ERROR`, this may be filled in with more
@@ -285,24 +247,18 @@ var Response_ErrorType_value = map[string]int32{
 	"PERMISSION_ERROR": 6000000,
 }
 
-func (x Response_ErrorType) Enum() *Response_ErrorType {
-	p := new(Response_ErrorType)
-	*p = x
-	return p
-}
-func (x Response_ErrorType) String() string {
-	return proto.EnumName(Response_ErrorType_name, int32(x))
-}
+func (x Response_ErrorType) Enum() *Response_ErrorType { _ = "STUB: not implemented"; return nil }
+
+func (x Response_ErrorType) String() string { _ = "STUB: not implemented"; return "" }
+
 func (x *Response_ErrorType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Response_ErrorType_value, data, "Response_ErrorType")
-	if err != nil {
-		return err
-	}
-	*x = Response_ErrorType(value)
+	_ = "STUB: not implemented"
 	return nil
 }
+
 func (Response_ErrorType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{4, 1}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // ResponseNotes are used to provide information about the query
@@ -345,24 +301,18 @@ var Response_ResponseNote_value = map[string]int32{
 	"INCLUDES_STATES":     5,
 }
 
-func (x Response_ResponseNote) Enum() *Response_ResponseNote {
-	p := new(Response_ResponseNote)
-	*p = x
-	return p
-}
-func (x Response_ResponseNote) String() string {
-	return proto.EnumName(Response_ResponseNote_name, int32(x))
-}
+func (x Response_ResponseNote) Enum() *Response_ResponseNote { _ = "STUB: not implemented"; return nil }
+
+func (x Response_ResponseNote) String() string { _ = "STUB: not implemented"; return "" }
+
 func (x *Response_ResponseNote) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Response_ResponseNote_value, data, "Response_ResponseNote")
-	if err != nil {
-		return err
-	}
-	*x = Response_ResponseNote(value)
+	_ = "STUB: not implemented"
 	return nil
 }
+
 func (Response_ResponseNote) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{4, 2}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type Datum_DatumType int32
@@ -399,25 +349,13 @@ var Datum_DatumType_value = map[string]int32{
 	"R_JSON":   7,
 }
 
-func (x Datum_DatumType) Enum() *Datum_DatumType {
-	p := new(Datum_DatumType)
-	*p = x
-	return p
-}
-func (x Datum_DatumType) String() string {
-	return proto.EnumName(Datum_DatumType_name, int32(x))
-}
-func (x *Datum_DatumType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Datum_DatumType_value, data, "Datum_DatumType")
-	if err != nil {
-		return err
-	}
-	*x = Datum_DatumType(value)
-	return nil
-}
-func (Datum_DatumType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{5, 0}
-}
+func (x Datum_DatumType) Enum() *Datum_DatumType { _ = "STUB: not implemented"; return nil }
+
+func (x Datum_DatumType) String() string { _ = "STUB: not implemented"; return "" }
+
+func (x *Datum_DatumType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (Datum_DatumType) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 type Term_TermType int32
 
@@ -1235,25 +1173,13 @@ var Term_TermType_value = map[string]int32{
 	"BIT_SAR":            196,
 }
 
-func (x Term_TermType) Enum() *Term_TermType {
-	p := new(Term_TermType)
-	*p = x
-	return p
-}
-func (x Term_TermType) String() string {
-	return proto.EnumName(Term_TermType_name, int32(x))
-}
-func (x *Term_TermType) UnmarshalJSON(data []byte) error {
-	value, err := proto.UnmarshalJSONEnum(Term_TermType_value, data, "Term_TermType")
-	if err != nil {
-		return err
-	}
-	*x = Term_TermType(value)
-	return nil
-}
-func (Term_TermType) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{6, 0}
-}
+func (x Term_TermType) Enum() *Term_TermType { _ = "STUB: not implemented"; return nil }
+
+func (x Term_TermType) String() string { _ = "STUB: not implemented"; return "" }
+
+func (x *Term_TermType) UnmarshalJSON(data []byte) error { _ = "STUB: not implemented"; return nil }
+
+func (Term_TermType) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 type VersionDummy struct {
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
@@ -1261,38 +1187,34 @@ type VersionDummy struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *VersionDummy) Reset()         { *m = VersionDummy{} }
-func (m *VersionDummy) String() string { return proto.CompactTextString(m) }
-func (*VersionDummy) ProtoMessage()    {}
-func (*VersionDummy) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{0}
-}
-func (m *VersionDummy) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_VersionDummy.Unmarshal(m, b)
-}
+func (m *VersionDummy) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *VersionDummy) String() string            { _ = "STUB: not implemented"; return "" }
+func (*VersionDummy) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*VersionDummy) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *VersionDummy) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *VersionDummy) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_VersionDummy.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *VersionDummy) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_VersionDummy.Merge(dst, src)
-}
-func (m *VersionDummy) XXX_Size() int {
-	return xxx_messageInfo_VersionDummy.Size(m)
-}
-func (m *VersionDummy) XXX_DiscardUnknown() {
-	xxx_messageInfo_VersionDummy.DiscardUnknown(m)
-}
+
+func (dst *VersionDummy) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *VersionDummy) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *VersionDummy) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_VersionDummy proto.InternalMessageInfo
 
 // You send one of:
-// * A [START] query with a [Term] to evaluate and a unique-per-connection token.
-// * A [CONTINUE] query with the same token as a [START] query that returned
-//   [SUCCESS_PARTIAL] in its [Response].
-// * A [STOP] query with the same token as a [START] query that you want to stop.
-// * A [NOREPLY_WAIT] query with a unique per-connection token. The server answers
-//   with a [WAIT_COMPLETE] [Response].
-// * A [SERVER_INFO] query. The server answers with a [SERVER_INFO] [Response].
+//   - A [START] query with a [Term] to evaluate and a unique-per-connection token.
+//   - A [CONTINUE] query with the same token as a [START] query that returned
+//     [SUCCESS_PARTIAL] in its [Response].
+//   - A [STOP] query with the same token as a [START] query that you want to stop.
+//   - A [NOREPLY_WAIT] query with a unique per-connection token. The server answers
+//     with a [WAIT_COMPLETE] [Response].
+//   - A [SERVER_INFO] query. The server answers with a [SERVER_INFO] [Response].
 type Query struct {
 	Type *Query_QueryType `protobuf:"varint,1,opt,name=type,enum=Query_QueryType" json:"type,omitempty"`
 	// A [Term] is how we represent the operations we want a query to perform.
@@ -1312,74 +1234,40 @@ type Query struct {
 	XXX_sizecache        int32              `json:"-"`
 }
 
-func (m *Query) Reset()         { *m = Query{} }
-func (m *Query) String() string { return proto.CompactTextString(m) }
-func (*Query) ProtoMessage()    {}
-func (*Query) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{1}
-}
-func (m *Query) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Query.Unmarshal(m, b)
-}
+func (m *Query) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Query) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Query) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Query) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Query) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Query) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Query.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Query) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Query.Merge(dst, src)
-}
-func (m *Query) XXX_Size() int {
-	return xxx_messageInfo_Query.Size(m)
-}
-func (m *Query) XXX_DiscardUnknown() {
-	xxx_messageInfo_Query.DiscardUnknown(m)
-}
+
+func (dst *Query) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Query) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Query) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Query proto.InternalMessageInfo
 
 const Default_Query_OBSOLETENoreply bool = false
 const Default_Query_AcceptsRJson bool = false
 
-func (m *Query) GetType() Query_QueryType {
-	if m != nil && m.Type != nil {
-		return *m.Type
-	}
-	return Query_START
-}
+func (m *Query) GetType() Query_QueryType { _ = "STUB: not implemented"; return *new(Query_QueryType) }
 
-func (m *Query) GetQuery() *Term {
-	if m != nil {
-		return m.Query
-	}
-	return nil
-}
+func (m *Query) GetQuery() *Term { _ = "STUB: not implemented"; return nil }
 
-func (m *Query) GetToken() int64 {
-	if m != nil && m.Token != nil {
-		return *m.Token
-	}
-	return 0
-}
+func (m *Query) GetToken() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Query) GetOBSOLETENoreply() bool {
-	if m != nil && m.OBSOLETENoreply != nil {
-		return *m.OBSOLETENoreply
-	}
-	return Default_Query_OBSOLETENoreply
-}
+func (m *Query) GetOBSOLETENoreply() bool { _ = "STUB: not implemented"; return false }
 
-func (m *Query) GetAcceptsRJson() bool {
-	if m != nil && m.AcceptsRJson != nil {
-		return *m.AcceptsRJson
-	}
-	return Default_Query_AcceptsRJson
-}
+func (m *Query) GetAcceptsRJson() bool { _ = "STUB: not implemented"; return false }
 
-func (m *Query) GetGlobalOptargs() []*Query_AssocPair {
-	if m != nil {
-		return m.GlobalOptargs
-	}
-	return nil
-}
+func (m *Query) GetGlobalOptargs() []*Query_AssocPair { _ = "STUB: not implemented"; return nil }
 
 type Query_AssocPair struct {
 	Key                  *string  `protobuf:"bytes,1,opt,name=key" json:"key,omitempty"`
@@ -1389,43 +1277,29 @@ type Query_AssocPair struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Query_AssocPair) Reset()         { *m = Query_AssocPair{} }
-func (m *Query_AssocPair) String() string { return proto.CompactTextString(m) }
-func (*Query_AssocPair) ProtoMessage()    {}
-func (*Query_AssocPair) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{1, 0}
-}
-func (m *Query_AssocPair) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Query_AssocPair.Unmarshal(m, b)
-}
+func (m *Query_AssocPair) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Query_AssocPair) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Query_AssocPair) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Query_AssocPair) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Query_AssocPair) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Query_AssocPair) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Query_AssocPair.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Query_AssocPair) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Query_AssocPair.Merge(dst, src)
-}
-func (m *Query_AssocPair) XXX_Size() int {
-	return xxx_messageInfo_Query_AssocPair.Size(m)
-}
-func (m *Query_AssocPair) XXX_DiscardUnknown() {
-	xxx_messageInfo_Query_AssocPair.DiscardUnknown(m)
-}
+
+func (dst *Query_AssocPair) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Query_AssocPair) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Query_AssocPair) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Query_AssocPair proto.InternalMessageInfo
 
-func (m *Query_AssocPair) GetKey() string {
-	if m != nil && m.Key != nil {
-		return *m.Key
-	}
-	return ""
-}
+func (m *Query_AssocPair) GetKey() string { _ = "STUB: not implemented"; return "" }
 
-func (m *Query_AssocPair) GetVal() *Term {
-	if m != nil {
-		return m.Val
-	}
-	return nil
-}
+func (m *Query_AssocPair) GetVal() *Term { _ = "STUB: not implemented"; return nil }
 
 // A backtrace frame (see `backtrace` in Response below)
 type Frame struct {
@@ -1437,50 +1311,31 @@ type Frame struct {
 	XXX_sizecache        int32            `json:"-"`
 }
 
-func (m *Frame) Reset()         { *m = Frame{} }
-func (m *Frame) String() string { return proto.CompactTextString(m) }
-func (*Frame) ProtoMessage()    {}
-func (*Frame) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{2}
-}
-func (m *Frame) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Frame.Unmarshal(m, b)
-}
+func (m *Frame) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Frame) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Frame) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Frame) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Frame) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Frame) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Frame.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Frame) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Frame.Merge(dst, src)
-}
-func (m *Frame) XXX_Size() int {
-	return xxx_messageInfo_Frame.Size(m)
-}
-func (m *Frame) XXX_DiscardUnknown() {
-	xxx_messageInfo_Frame.DiscardUnknown(m)
-}
+
+func (dst *Frame) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Frame) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Frame) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Frame proto.InternalMessageInfo
 
-func (m *Frame) GetType() Frame_FrameType {
-	if m != nil && m.Type != nil {
-		return *m.Type
-	}
-	return Frame_POS
-}
+func (m *Frame) GetType() Frame_FrameType { _ = "STUB: not implemented"; return *new(Frame_FrameType) }
 
-func (m *Frame) GetPos() int64 {
-	if m != nil && m.Pos != nil {
-		return *m.Pos
-	}
-	return 0
-}
+func (m *Frame) GetPos() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Frame) GetOpt() string {
-	if m != nil && m.Opt != nil {
-		return *m.Opt
-	}
-	return ""
-}
+func (m *Frame) GetOpt() string { _ = "STUB: not implemented"; return "" }
 
 type Backtrace struct {
 	Frames               []*Frame `protobuf:"bytes,1,rep,name=frames" json:"frames,omitempty"`
@@ -1489,36 +1344,27 @@ type Backtrace struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Backtrace) Reset()         { *m = Backtrace{} }
-func (m *Backtrace) String() string { return proto.CompactTextString(m) }
-func (*Backtrace) ProtoMessage()    {}
-func (*Backtrace) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{3}
-}
-func (m *Backtrace) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Backtrace.Unmarshal(m, b)
-}
+func (m *Backtrace) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Backtrace) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Backtrace) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Backtrace) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Backtrace) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Backtrace) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Backtrace.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Backtrace) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Backtrace.Merge(dst, src)
-}
-func (m *Backtrace) XXX_Size() int {
-	return xxx_messageInfo_Backtrace.Size(m)
-}
-func (m *Backtrace) XXX_DiscardUnknown() {
-	xxx_messageInfo_Backtrace.DiscardUnknown(m)
-}
+
+func (dst *Backtrace) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Backtrace) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Backtrace) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Backtrace proto.InternalMessageInfo
 
-func (m *Backtrace) GetFrames() []*Frame {
-	if m != nil {
-		return m.Frames
-	}
-	return nil
-}
+func (m *Backtrace) GetFrames() []*Frame { _ = "STUB: not implemented"; return nil }
 
 // You get back a response with the same [token] as your query.
 type Response struct {
@@ -1554,78 +1400,45 @@ type Response struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Response) Reset()         { *m = Response{} }
-func (m *Response) String() string { return proto.CompactTextString(m) }
-func (*Response) ProtoMessage()    {}
-func (*Response) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{4}
-}
-func (m *Response) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Response.Unmarshal(m, b)
-}
+func (m *Response) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Response) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Response) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Response) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Response) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Response) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Response.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Response) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Response.Merge(dst, src)
-}
-func (m *Response) XXX_Size() int {
-	return xxx_messageInfo_Response.Size(m)
-}
-func (m *Response) XXX_DiscardUnknown() {
-	xxx_messageInfo_Response.DiscardUnknown(m)
-}
+
+func (dst *Response) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Response) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Response) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Response proto.InternalMessageInfo
 
 func (m *Response) GetType() Response_ResponseType {
-	if m != nil && m.Type != nil {
-		return *m.Type
-	}
-	return Response_SUCCESS_ATOM
+	_ = "STUB: not implemented"
+	return *new(Response_ResponseType)
 }
 
 func (m *Response) GetErrorType() Response_ErrorType {
-	if m != nil && m.ErrorType != nil {
-		return *m.ErrorType
-	}
-	return Response_INTERNAL
+	_ = "STUB: not implemented"
+	return *new(Response_ErrorType)
 }
 
-func (m *Response) GetNotes() []Response_ResponseNote {
-	if m != nil {
-		return m.Notes
-	}
-	return nil
-}
+func (m *Response) GetNotes() []Response_ResponseNote { _ = "STUB: not implemented"; return nil }
 
-func (m *Response) GetToken() int64 {
-	if m != nil && m.Token != nil {
-		return *m.Token
-	}
-	return 0
-}
+func (m *Response) GetToken() int64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Response) GetResponse() []*Datum {
-	if m != nil {
-		return m.Response
-	}
-	return nil
-}
+func (m *Response) GetResponse() []*Datum { _ = "STUB: not implemented"; return nil }
 
-func (m *Response) GetBacktrace() *Backtrace {
-	if m != nil {
-		return m.Backtrace
-	}
-	return nil
-}
+func (m *Response) GetBacktrace() *Backtrace { _ = "STUB: not implemented"; return nil }
 
-func (m *Response) GetProfile() *Datum {
-	if m != nil {
-		return m.Profile
-	}
-	return nil
-}
+func (m *Response) GetProfile() *Datum { _ = "STUB: not implemented"; return nil }
 
 // A [Datum] is a chunk of data that can be serialized to disk or returned to
 // the user in a Response.  Currently we only support JSON types, but we may
@@ -1642,71 +1455,37 @@ type Datum struct {
 	XXX_sizecache        int32              `json:"-"`
 }
 
-func (m *Datum) Reset()         { *m = Datum{} }
-func (m *Datum) String() string { return proto.CompactTextString(m) }
-func (*Datum) ProtoMessage()    {}
-func (*Datum) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{5}
-}
-func (m *Datum) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Datum.Unmarshal(m, b)
-}
+func (m *Datum) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Datum) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Datum) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Datum) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Datum) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Datum) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Datum.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Datum) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Datum.Merge(dst, src)
-}
-func (m *Datum) XXX_Size() int {
-	return xxx_messageInfo_Datum.Size(m)
-}
-func (m *Datum) XXX_DiscardUnknown() {
-	xxx_messageInfo_Datum.DiscardUnknown(m)
-}
+
+func (dst *Datum) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Datum) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Datum) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Datum proto.InternalMessageInfo
 
-func (m *Datum) GetType() Datum_DatumType {
-	if m != nil && m.Type != nil {
-		return *m.Type
-	}
-	return Datum_R_NULL
-}
+func (m *Datum) GetType() Datum_DatumType { _ = "STUB: not implemented"; return *new(Datum_DatumType) }
 
-func (m *Datum) GetRBool() bool {
-	if m != nil && m.RBool != nil {
-		return *m.RBool
-	}
-	return false
-}
+func (m *Datum) GetRBool() bool { _ = "STUB: not implemented"; return false }
 
-func (m *Datum) GetRNum() float64 {
-	if m != nil && m.RNum != nil {
-		return *m.RNum
-	}
-	return 0
-}
+func (m *Datum) GetRNum() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (m *Datum) GetRStr() string {
-	if m != nil && m.RStr != nil {
-		return *m.RStr
-	}
-	return ""
-}
+func (m *Datum) GetRStr() string { _ = "STUB: not implemented"; return "" }
 
-func (m *Datum) GetRArray() []*Datum {
-	if m != nil {
-		return m.RArray
-	}
-	return nil
-}
+func (m *Datum) GetRArray() []*Datum { _ = "STUB: not implemented"; return nil }
 
-func (m *Datum) GetRObject() []*Datum_AssocPair {
-	if m != nil {
-		return m.RObject
-	}
-	return nil
-}
+func (m *Datum) GetRObject() []*Datum_AssocPair { _ = "STUB: not implemented"; return nil }
 
 type Datum_AssocPair struct {
 	Key                  *string  `protobuf:"bytes,1,opt,name=key" json:"key,omitempty"`
@@ -1716,43 +1495,29 @@ type Datum_AssocPair struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Datum_AssocPair) Reset()         { *m = Datum_AssocPair{} }
-func (m *Datum_AssocPair) String() string { return proto.CompactTextString(m) }
-func (*Datum_AssocPair) ProtoMessage()    {}
-func (*Datum_AssocPair) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{5, 0}
-}
-func (m *Datum_AssocPair) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Datum_AssocPair.Unmarshal(m, b)
-}
+func (m *Datum_AssocPair) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Datum_AssocPair) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Datum_AssocPair) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Datum_AssocPair) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Datum_AssocPair) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Datum_AssocPair) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Datum_AssocPair.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Datum_AssocPair) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Datum_AssocPair.Merge(dst, src)
-}
-func (m *Datum_AssocPair) XXX_Size() int {
-	return xxx_messageInfo_Datum_AssocPair.Size(m)
-}
-func (m *Datum_AssocPair) XXX_DiscardUnknown() {
-	xxx_messageInfo_Datum_AssocPair.DiscardUnknown(m)
-}
+
+func (dst *Datum_AssocPair) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Datum_AssocPair) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Datum_AssocPair) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Datum_AssocPair proto.InternalMessageInfo
 
-func (m *Datum_AssocPair) GetKey() string {
-	if m != nil && m.Key != nil {
-		return *m.Key
-	}
-	return ""
-}
+func (m *Datum_AssocPair) GetKey() string { _ = "STUB: not implemented"; return "" }
 
-func (m *Datum_AssocPair) GetVal() *Datum {
-	if m != nil {
-		return m.Val
-	}
-	return nil
-}
+func (m *Datum_AssocPair) GetVal() *Datum { _ = "STUB: not implemented"; return nil }
 
 // A [Term] is either a piece of data (see **Datum** above), or an operator and
 // its operands.  If you have a [Datum], it's stored in the member [datum].  If
@@ -1761,15 +1526,23 @@ func (m *Datum_AssocPair) GetVal() *Datum {
 //
 // A note about type signatures:
 // We use the following notation to denote types:
-//   arg1_type, arg2_type, argrest_type... -> result_type
+//
+//	arg1_type, arg2_type, argrest_type... -> result_type
+//
 // So, for example, if we have a function `avg` that takes any number of
 // arguments and averages them, we might write:
-//   NUMBER... -> NUMBER
+//
+//	NUMBER... -> NUMBER
+//
 // Or if we had a function that took one number modulo another:
-//   NUMBER, NUMBER -> NUMBER
+//
+//	NUMBER, NUMBER -> NUMBER
+//
 // Or a function that takes a table and a primary key of any Datum type, then
 // retrieves the entry with that primary key:
-//   Table, DATUM -> OBJECT
+//
+//	Table, DATUM -> OBJECT
+//
 // Some arguments must be provided as literal values (and not the results of sub
 // terms).  These are marked with a `!`.
 // Optional arguments are specified within curly braces as argname `:` value
@@ -1778,25 +1551,26 @@ func (m *Datum_AssocPair) GetVal() *Datum {
 // are separated by `|`.
 //
 // The RQL type hierarchy is as follows:
-//   Top
-//     DATUM
-//       NULL
-//       BOOL
-//       NUMBER
-//       STRING
-//       OBJECT
-//         SingleSelection
-//       ARRAY
-//     Sequence
-//       ARRAY
-//       Stream
-//         StreamSelection
-//           Table
-//     Database
-//     Function
-//     Ordering - used only by ORDER_BY
-//     Pathspec -- an object, string, or array that specifies a path
-//   Error
+//
+//	Top
+//	  DATUM
+//	    NULL
+//	    BOOL
+//	    NUMBER
+//	    STRING
+//	    OBJECT
+//	      SingleSelection
+//	    ARRAY
+//	  Sequence
+//	    ARRAY
+//	    Stream
+//	      StreamSelection
+//	        Table
+//	  Database
+//	  Function
+//	  Ordering - used only by ORDER_BY
+//	  Pathspec -- an object, string, or array that specifies a path
+//	Error
 type Term struct {
 	Type *Term_TermType `protobuf:"varint,1,opt,name=type,enum=Term_TermType" json:"type,omitempty"`
 	// This is only used when type is DATUM.
@@ -1808,57 +1582,33 @@ type Term struct {
 	XXX_sizecache        int32             `json:"-"`
 }
 
-func (m *Term) Reset()         { *m = Term{} }
-func (m *Term) String() string { return proto.CompactTextString(m) }
-func (*Term) ProtoMessage()    {}
-func (*Term) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{6}
-}
-func (m *Term) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Term.Unmarshal(m, b)
-}
+func (m *Term) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Term) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Term) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Term) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Term) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Term) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Term.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Term) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Term.Merge(dst, src)
-}
-func (m *Term) XXX_Size() int {
-	return xxx_messageInfo_Term.Size(m)
-}
-func (m *Term) XXX_DiscardUnknown() {
-	xxx_messageInfo_Term.DiscardUnknown(m)
-}
+
+func (dst *Term) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Term) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Term) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Term proto.InternalMessageInfo
 
-func (m *Term) GetType() Term_TermType {
-	if m != nil && m.Type != nil {
-		return *m.Type
-	}
-	return Term_DATUM
-}
+func (m *Term) GetType() Term_TermType { _ = "STUB: not implemented"; return *new(Term_TermType) }
 
-func (m *Term) GetDatum() *Datum {
-	if m != nil {
-		return m.Datum
-	}
-	return nil
-}
+func (m *Term) GetDatum() *Datum { _ = "STUB: not implemented"; return nil }
 
-func (m *Term) GetArgs() []*Term {
-	if m != nil {
-		return m.Args
-	}
-	return nil
-}
+func (m *Term) GetArgs() []*Term { _ = "STUB: not implemented"; return nil }
 
-func (m *Term) GetOptargs() []*Term_AssocPair {
-	if m != nil {
-		return m.Optargs
-	}
-	return nil
-}
+func (m *Term) GetOptargs() []*Term_AssocPair { _ = "STUB: not implemented"; return nil }
 
 type Term_AssocPair struct {
 	Key                  *string  `protobuf:"bytes,1,opt,name=key" json:"key,omitempty"`
@@ -1868,43 +1618,29 @@ type Term_AssocPair struct {
 	XXX_sizecache        int32    `json:"-"`
 }
 
-func (m *Term_AssocPair) Reset()         { *m = Term_AssocPair{} }
-func (m *Term_AssocPair) String() string { return proto.CompactTextString(m) }
-func (*Term_AssocPair) ProtoMessage()    {}
-func (*Term_AssocPair) Descriptor() ([]byte, []int) {
-	return fileDescriptor_ql2_e86fe8a8468b24a0, []int{6, 0}
-}
-func (m *Term_AssocPair) XXX_Unmarshal(b []byte) error {
-	return xxx_messageInfo_Term_AssocPair.Unmarshal(m, b)
-}
+func (m *Term_AssocPair) Reset()                    { _ = "STUB: not implemented"; return }
+func (m *Term_AssocPair) String() string            { _ = "STUB: not implemented"; return "" }
+func (*Term_AssocPair) ProtoMessage()               { _ = "STUB: not implemented"; return }
+func (*Term_AssocPair) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
+
+func (m *Term_AssocPair) XXX_Unmarshal(b []byte) error { _ = "STUB: not implemented"; return nil }
+
 func (m *Term_AssocPair) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
-	return xxx_messageInfo_Term_AssocPair.Marshal(b, m, deterministic)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
-func (dst *Term_AssocPair) XXX_Merge(src proto.Message) {
-	xxx_messageInfo_Term_AssocPair.Merge(dst, src)
-}
-func (m *Term_AssocPair) XXX_Size() int {
-	return xxx_messageInfo_Term_AssocPair.Size(m)
-}
-func (m *Term_AssocPair) XXX_DiscardUnknown() {
-	xxx_messageInfo_Term_AssocPair.DiscardUnknown(m)
-}
+
+func (dst *Term_AssocPair) XXX_Merge(src proto.Message) { _ = "STUB: not implemented"; return }
+
+func (m *Term_AssocPair) XXX_Size() int { _ = "STUB: not implemented"; return 0 }
+
+func (m *Term_AssocPair) XXX_DiscardUnknown() { _ = "STUB: not implemented"; return }
 
 var xxx_messageInfo_Term_AssocPair proto.InternalMessageInfo
 
-func (m *Term_AssocPair) GetKey() string {
-	if m != nil && m.Key != nil {
-		return *m.Key
-	}
-	return ""
-}
+func (m *Term_AssocPair) GetKey() string { _ = "STUB: not implemented"; return "" }
 
-func (m *Term_AssocPair) GetVal() *Term {
-	if m != nil {
-		return m.Val
-	}
-	return nil
-}
+func (m *Term_AssocPair) GetVal() *Term { _ = "STUB: not implemented"; return nil }
 
 func init() {
 	proto.RegisterType((*VersionDummy)(nil), "VersionDummy")

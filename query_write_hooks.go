@@ -1,9 +1,5 @@
 package rethinkdb
 
-import (
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
-)
-
 // Rethinkdb proposal: https://github.com/rethinkdb/rethinkdb/issues/5813
 
 // WriteHookFunc called by rethinkdb when document is changed.
@@ -13,11 +9,8 @@ type WriteHookFunc func(id Term, oldVal Term, newVal Term) Term
 // SetWriteHook sets function that will be called each time document in a table is being
 // inserted, updated, replaced or deleted.
 func (t Term) SetWriteHook(hookFunc WriteHookFunc) Term {
-	var f interface{} = nil
-	if hookFunc != nil {
-		f = funcWrap(hookFunc)
-	}
-	return constructMethodTerm(t, "SetWriteHook", p.Term_SET_WRITE_HOOK, []interface{}{f}, map[string]interface{}{})
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // WriteHookInfo is a return type of GetWriteHook func.
@@ -28,6 +21,4 @@ type WriteHookInfo struct {
 
 // GetWriteHook reads write hook associated with table.
 // Use WriteHookInfo and ReadOne to get results.
-func (t Term) GetWriteHook() Term {
-	return constructMethodTerm(t, "GetWriteHook", p.Term_GET_WRITE_HOOK, []interface{}{}, map[string]interface{}{})
-}
+func (t Term) GetWriteHook() Term { _ = "STUB: not implemented"; return *new(Term) }

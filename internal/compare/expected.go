@@ -9,39 +9,21 @@ type Expected struct {
 }
 
 func (expected Expected) SetOrdered(ordered bool) Expected {
-	expected.Ordered = ordered
-
-	return expected
+	_ = "STUB: not implemented"
+	return *new(Expected)
 }
 
 func (expected Expected) SetPartial(partial bool) Expected {
-	expected.Partial = partial
-
-	return expected
+	_ = "STUB: not implemented"
+	return *new(Expected)
 }
 
 type Regex string
 
-func IsUUID() Regex {
-	return Regex("[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}")
-}
+func IsUUID() Regex { _ = "STUB: not implemented"; return *new(Regex) }
 
-func MatchesRegexp(expr string) Regex {
-	return Regex(expr)
-}
+func MatchesRegexp(expr string) Regex { _ = "STUB: not implemented"; return *new(Regex) }
 
-func UnorderedMatch(v interface{}) Expected {
-	return Expected{
-		Ordered: false,
-		Partial: false,
-		Val:     v,
-	}
-}
+func UnorderedMatch(v interface{}) Expected { _ = "STUB: not implemented"; return *new(Expected) }
 
-func PartialMatch(v interface{}) Expected {
-	return Expected{
-		Ordered: false,
-		Partial: true,
-		Val:     v,
-	}
-}
+func PartialMatch(v interface{}) Expected { _ = "STUB: not implemented"; return *new(Expected) }

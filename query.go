@@ -1,11 +1,6 @@
 package rethinkdb
 
 import (
-	"fmt"
-	"reflect"
-	"strconv"
-	"strings"
-
 	"context"
 
 	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
@@ -24,28 +19,9 @@ type Query struct {
 	builtTerm interface{}
 }
 
-func (q *Query) Build() []interface{} {
-	res := []interface{}{int(q.Type)}
-	if q.Term != nil {
-		res = append(res, q.builtTerm)
-	}
+func (q *Query) Build() []interface{} { _ = "STUB: not implemented"; return nil }
 
-	if len(q.Opts) > 0 {
-		// Clone opts and remove custom rethinkdb options
-		opts := map[string]interface{}{}
-		for k, v := range q.Opts {
-			switch k {
-			case "geometry_format":
-			default:
-				opts[k] = v
-			}
-		}
-
-		res = append(res, opts)
-	}
-
-	return res
-}
+// Clone opts and remove custom rethinkdb options
 
 type termsList []Term
 type termsObj map[string]Term
@@ -69,174 +45,24 @@ type Term struct {
 }
 
 func (t Term) compare(t2 Term, varMap map[int64]int64) bool {
-	if t.isMockAnything || t2.isMockAnything {
-		return true
-	}
-
-	if t.name != t2.name ||
-		t.rawQuery != t2.rawQuery ||
-		t.rootTerm != t2.rootTerm ||
-		t.termType != t2.termType ||
-		!reflect.DeepEqual(t.data, t2.data) ||
-		len(t.args) != len(t2.args) ||
-		len(t.optArgs) != len(t2.optArgs) {
-		return false
-	}
-
-	for i, v := range t.args {
-		if t.termType == p.Term_FUNC && t2.termType == p.Term_FUNC && i == 0 {
-			// Functions need to be compared differently as each variable
-			// will have a different var ID so first try to create a mapping
-			// between the two sets of IDs
-			argsArr := t.args[0].args
-			argsArr2 := t2.args[0].args
-
-			if len(argsArr) != len(argsArr2) {
-				return false
-			}
-
-			for j := 0; j < len(argsArr); j++ {
-				varMap[argsArr[j].data.(int64)] = argsArr2[j].data.(int64)
-			}
-		} else if t.termType == p.Term_VAR && t2.termType == p.Term_VAR && i == 0 {
-			// When comparing vars use our var map
-			v1 := t.args[i].data.(int64)
-			v2 := t2.args[i].data.(int64)
-
-			if varMap[v1] != v2 {
-				return false
-			}
-		} else if !v.compare(t2.args[i], varMap) {
-			return false
-		}
-	}
-
-	for k, v := range t.optArgs {
-		if _, ok := t2.optArgs[k]; !ok {
-			return false
-		}
-
-		if !v.compare(t2.optArgs[k], varMap) {
-			return false
-		}
-	}
-
-	return true
+	_ = "STUB: not implemented"
+	return false
 }
+
+// Functions need to be compared differently as each variable
+// will have a different var ID so first try to create a mapping
+// between the two sets of IDs
+
+// When comparing vars use our var map
 
 // build takes the query tree and prepares it to be sent as a JSON
 // expression
-func (t Term) Build() (interface{}, error) {
-	var err error
-
-	if t.lastErr != nil {
-		return nil, t.lastErr
-	}
-
-	if t.rawQuery {
-		return t.data, nil
-	}
-
-	switch t.termType {
-	case p.Term_DATUM:
-		return t.data, nil
-	case p.Term_MAKE_OBJ:
-		res := map[string]interface{}{}
-		for k, v := range t.optArgs {
-			res[k], err = v.Build()
-			if err != nil {
-				return nil, err
-			}
-		}
-		return res, nil
-	case p.Term_BINARY:
-		if len(t.args) == 0 {
-			return map[string]interface{}{
-				"$reql_type$": "BINARY",
-				"data":        t.data,
-			}, nil
-		}
-	}
-
-	args := make([]interface{}, len(t.args))
-	optArgs := make(map[string]interface{}, len(t.optArgs))
-
-	for i, v := range t.args {
-		arg, err := v.Build()
-		if err != nil {
-			return nil, err
-		}
-		args[i] = arg
-	}
-
-	for k, v := range t.optArgs {
-		optArgs[k], err = v.Build()
-		if err != nil {
-			return nil, err
-		}
-	}
-
-	ret := []interface{}{int(t.termType)}
-
-	if len(args) > 0 {
-		ret = append(ret, args)
-	}
-	if len(optArgs) > 0 {
-		ret = append(ret, optArgs)
-	}
-
-	return ret, nil
-}
+func (t Term) Build() (interface{}, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // String returns a string representation of the query tree
-func (t Term) String() string {
-	if t.isMockAnything {
-		return "r.MockAnything()"
-	}
+func (t Term) String() string { _ = "STUB: not implemented"; return "" }
 
-	switch t.termType {
-	case p.Term_MAKE_ARRAY:
-		return fmt.Sprintf("[%s]", strings.Join(argsToStringSlice(t.args), ", "))
-	case p.Term_MAKE_OBJ:
-		return fmt.Sprintf("{%s}", strings.Join(optArgsToStringSlice(t.optArgs), ", "))
-	case p.Term_FUNC:
-		// Get string representation of each argument
-		args := []string{}
-		for _, v := range t.args[0].args {
-			args = append(args, fmt.Sprintf("var_%d", v.data))
-		}
-
-		return fmt.Sprintf("func(%s r.Term) r.Term { return %s }",
-			strings.Join(args, ", "),
-			t.args[1].String(),
-		)
-	case p.Term_VAR:
-		return fmt.Sprintf("var_%s", t.args[0])
-	case p.Term_IMPLICIT_VAR:
-		return "r.Row"
-	case p.Term_DATUM:
-		switch v := t.data.(type) {
-		case string:
-			return strconv.Quote(v)
-		default:
-			return fmt.Sprintf("%v", v)
-		}
-	case p.Term_BINARY:
-		if len(t.args) == 0 {
-			return fmt.Sprintf("r.binary(<data>)")
-		}
-	}
-
-	if t.rootTerm {
-		return fmt.Sprintf("r.%s(%s)", t.name, strings.Join(allArgsToStringSlice(t.args, t.optArgs), ", "))
-	}
-
-	if t.args == nil {
-		return "r"
-	}
-
-	return fmt.Sprintf("%s.%s(%s)", t.args[0].String(), t.name, strings.Join(allArgsToStringSlice(t.args[1:], t.optArgs), ", "))
-}
+// Get string representation of each argument
 
 // OptArgs is an interface used to represent a terms optional arguments. All
 // optional argument types have a toMap function, the returned map can be encoded
@@ -245,16 +71,7 @@ type OptArgs interface {
 	toMap() map[string]interface{}
 }
 
-func (t Term) OptArgs(args interface{}) Term {
-	switch args := args.(type) {
-	case OptArgs:
-		t.optArgs = convertTermObj(args.toMap())
-	case map[string]interface{}:
-		t.optArgs = convertTermObj(args)
-	}
-
-	return t
-}
+func (t Term) OptArgs(args interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 type QueryExecutor interface {
 	IsConnected() bool
@@ -323,9 +140,7 @@ type RunOpts struct {
 	Context context.Context `rethinkdb:"-"`
 }
 
-func (o RunOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o RunOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Run runs a query using the given connection.
 //
@@ -339,24 +154,11 @@ func (o RunOpts) toMap() map[string]interface{} {
 //	     // Do something with document
 //		}
 func (t Term) Run(s QueryExecutor, optArgs ...RunOpts) (*Cursor, error) {
-	opts := map[string]interface{}{}
-	var ctx context.Context = nil // if it's nil connection will form context from connection opts
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-		ctx = optArgs[0].Context
-	}
-
-	if s == nil || !s.IsConnected() {
-		return nil, ErrConnectionClosed
-	}
-
-	q, err := s.newQuery(t, opts)
-	if err != nil {
-		return nil, err
-	}
-
-	return s.Query(ctx, q)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// if it's nil connection will form context from connection opts
 
 // RunWrite runs a query using the given connection but unlike Run automatically
 // scans the result into a variable of type WriteResponse. This function should be used
@@ -366,23 +168,8 @@ func (t Term) Run(s QueryExecutor, optArgs ...RunOpts) (*Cursor, error) {
 //
 //	res, err := r.DB("database").Table("table").Insert(doc).RunWrite(sess)
 func (t Term) RunWrite(s QueryExecutor, optArgs ...RunOpts) (WriteResponse, error) {
-	var response WriteResponse
-
-	res, err := t.Run(s, optArgs...)
-	if err != nil {
-		return response, err
-	}
-	defer res.Close()
-
-	if err = res.One(&response); err != nil {
-		return response, err
-	}
-
-	if response.Errors > 0 {
-		return response, fmt.Errorf("%s", response.FirstError)
-	}
-
-	return response, nil
+	_ = "STUB: not implemented"
+	return *new(WriteResponse), nil
 }
 
 // ReadOne is a shortcut method that runs the query on the given connection
@@ -390,11 +177,8 @@ func (t Term) RunWrite(s QueryExecutor, optArgs ...RunOpts) (WriteResponse, erro
 //
 // It returns any errors encountered from running the query or reading the response
 func (t Term) ReadOne(dest interface{}, s QueryExecutor, optArgs ...RunOpts) error {
-	res, err := t.Run(s, optArgs...)
-	if err != nil {
-		return err
-	}
-	return res.One(dest)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ReadAll is a shortcut method that runs the query on the given connection
@@ -402,11 +186,8 @@ func (t Term) ReadOne(dest interface{}, s QueryExecutor, optArgs ...RunOpts) err
 //
 // It returns any errors encountered from running the query or reading the responses
 func (t Term) ReadAll(dest interface{}, s QueryExecutor, optArgs ...RunOpts) error {
-	res, err := t.Run(s, optArgs...)
-	if err != nil {
-		return err
-	}
-	return res.All(dest)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ExecOpts contains the optional arguments for the Exec function and  inherits
@@ -438,9 +219,7 @@ type ExecOpts struct {
 	Context context.Context `rethinkdb:"-"`
 }
 
-func (o ExecOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o ExecOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Exec runs the query but does not return the result. Exec will still wait for
 // the response to be received unless the NoReply field is true.
@@ -449,21 +228,8 @@ func (o ExecOpts) toMap() map[string]interface{} {
 //		NoReply: true,
 //	})
 func (t Term) Exec(s QueryExecutor, optArgs ...ExecOpts) error {
-	opts := map[string]interface{}{}
-	var ctx context.Context = nil // if it's nil connection will form context from connection opts
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-		ctx = optArgs[0].Context
-	}
-
-	if s == nil || !s.IsConnected() {
-		return ErrConnectionClosed
-	}
-
-	q, err := s.newQuery(t, opts)
-	if err != nil {
-		return err
-	}
-
-	return s.Exec(ctx, q)
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// if it's nil connection will form context from connection opts

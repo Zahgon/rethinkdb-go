@@ -12,153 +12,95 @@ var (
 )
 
 // Add sums two numbers or concatenates two arrays.
-func (t Term) Add(args ...interface{}) Term {
-	return constructMethodTerm(t, "Add", p.Term_ADD, args, map[string]interface{}{})
-}
+func (t Term) Add(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Add sums two numbers or concatenates two arrays.
-func Add(args ...interface{}) Term {
-	return constructRootTerm("Add", p.Term_ADD, args, map[string]interface{}{})
-}
+func Add(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Sub subtracts two numbers.
-func (t Term) Sub(args ...interface{}) Term {
-	return constructMethodTerm(t, "Sub", p.Term_SUB, args, map[string]interface{}{})
-}
+func (t Term) Sub(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Sub subtracts two numbers.
-func Sub(args ...interface{}) Term {
-	return constructRootTerm("Sub", p.Term_SUB, args, map[string]interface{}{})
-}
+func Sub(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Mul multiplies two numbers.
-func (t Term) Mul(args ...interface{}) Term {
-	return constructMethodTerm(t, "Mul", p.Term_MUL, args, map[string]interface{}{})
-}
+func (t Term) Mul(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Mul multiplies two numbers.
-func Mul(args ...interface{}) Term {
-	return constructRootTerm("Mul", p.Term_MUL, args, map[string]interface{}{})
-}
+func Mul(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Div divides two numbers.
-func (t Term) Div(args ...interface{}) Term {
-	return constructMethodTerm(t, "Div", p.Term_DIV, args, map[string]interface{}{})
-}
+func (t Term) Div(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Div divides two numbers.
-func Div(args ...interface{}) Term {
-	return constructRootTerm("Div", p.Term_DIV, args, map[string]interface{}{})
-}
+func Div(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Mod divides two numbers and returns the remainder.
-func (t Term) Mod(args ...interface{}) Term {
-	return constructMethodTerm(t, "Mod", p.Term_MOD, args, map[string]interface{}{})
-}
+func (t Term) Mod(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Mod divides two numbers and returns the remainder.
-func Mod(args ...interface{}) Term {
-	return constructRootTerm("Mod", p.Term_MOD, args, map[string]interface{}{})
-}
+func Mod(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // And performs a logical and on two values.
-func (t Term) And(args ...interface{}) Term {
-	return constructMethodTerm(t, "And", p.Term_AND, args, map[string]interface{}{})
-}
+func (t Term) And(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // And performs a logical and on two values.
-func And(args ...interface{}) Term {
-	return constructRootTerm("And", p.Term_AND, args, map[string]interface{}{})
-}
+func And(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a logical or on two values.
-func (t Term) Or(args ...interface{}) Term {
-	return constructMethodTerm(t, "Or", p.Term_OR, args, map[string]interface{}{})
-}
+func (t Term) Or(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Or performs a logical or on two values.
-func Or(args ...interface{}) Term {
-	return constructRootTerm("Or", p.Term_OR, args, map[string]interface{}{})
-}
+func Or(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Eq returns true if two values are equal.
-func (t Term) Eq(args ...interface{}) Term {
-	return constructMethodTerm(t, "Eq", p.Term_EQ, args, map[string]interface{}{})
-}
+func (t Term) Eq(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Eq returns true if two values are equal.
-func Eq(args ...interface{}) Term {
-	return constructRootTerm("Eq", p.Term_EQ, args, map[string]interface{}{})
-}
+func Eq(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ne returns true if two values are not equal.
-func (t Term) Ne(args ...interface{}) Term {
-	return constructMethodTerm(t, "Ne", p.Term_NE, args, map[string]interface{}{})
-}
+func (t Term) Ne(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ne returns true if two values are not equal.
-func Ne(args ...interface{}) Term {
-	return constructRootTerm("Ne", p.Term_NE, args, map[string]interface{}{})
-}
+func Ne(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Gt returns true if the first value is greater than the second.
-func (t Term) Gt(args ...interface{}) Term {
-	return constructMethodTerm(t, "Gt", p.Term_GT, args, map[string]interface{}{})
-}
+func (t Term) Gt(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Gt returns true if the first value is greater than the second.
-func Gt(args ...interface{}) Term {
-	return constructRootTerm("Gt", p.Term_GT, args, map[string]interface{}{})
-}
+func Gt(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ge returns true if the first value is greater than or equal to the second.
-func (t Term) Ge(args ...interface{}) Term {
-	return constructMethodTerm(t, "Ge", p.Term_GE, args, map[string]interface{}{})
-}
+func (t Term) Ge(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ge returns true if the first value is greater than or equal to the second.
-func Ge(args ...interface{}) Term {
-	return constructRootTerm("Ge", p.Term_GE, args, map[string]interface{}{})
-}
+func Ge(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Lt returns true if the first value is less than the second.
-func (t Term) Lt(args ...interface{}) Term {
-	return constructMethodTerm(t, "Lt", p.Term_LT, args, map[string]interface{}{})
-}
+func (t Term) Lt(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Lt returns true if the first value is less than the second.
-func Lt(args ...interface{}) Term {
-	return constructRootTerm("Lt", p.Term_LT, args, map[string]interface{}{})
-}
+func Lt(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Le returns true if the first value is less than or equal to the second.
-func (t Term) Le(args ...interface{}) Term {
-	return constructMethodTerm(t, "Le", p.Term_LE, args, map[string]interface{}{})
-}
+func (t Term) Le(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Le returns true if the first value is less than or equal to the second.
-func Le(args ...interface{}) Term {
-	return constructRootTerm("Le", p.Term_LE, args, map[string]interface{}{})
-}
+func Le(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Not performs a logical not on a value.
-func (t Term) Not(args ...interface{}) Term {
-	return constructMethodTerm(t, "Not", p.Term_NOT, args, map[string]interface{}{})
-}
+func (t Term) Not(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Not performs a logical not on a value.
-func Not(args ...interface{}) Term {
-	return constructRootTerm("Not", p.Term_NOT, args, map[string]interface{}{})
-}
+func Not(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // RandomOpts contains the optional arguments for the Random term.
 type RandomOpts struct {
 	Float interface{} `rethinkdb:"float,omitempty"`
 }
 
-func (o RandomOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o RandomOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Random generates a random number between given (or implied) bounds. Random
 // takes zero, one or two arguments.
@@ -180,50 +122,28 @@ func (o RandomOpts) toMap() map[string]interface{} {
 // unmarshalling to a Go floating-point type. The last argument given will always
 // be the ‘open’ side of the range,  but when generating a floating-point
 // number, the ‘open’ side may be less than the ‘connClosed’ side.
-func Random(args ...interface{}) Term {
-	var opts = map[string]interface{}{}
+func Random(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
-	// Look for options map
-	if len(args) > 0 {
-		if possibleOpts, ok := args[len(args)-1].(RandomOpts); ok {
-			opts = possibleOpts.toMap()
-			args = args[:len(args)-1]
-		}
-	}
-
-	return constructRootTerm("Random", p.Term_RANDOM, args, opts)
-}
+// Look for options map
 
 // Round causes the input number to be rounded the given value to the nearest whole integer.
-func (t Term) Round(args ...interface{}) Term {
-	return constructMethodTerm(t, "Round", p.Term_ROUND, args, map[string]interface{}{})
-}
+func (t Term) Round(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Round causes the input number to be rounded the given value to the nearest whole integer.
-func Round(args ...interface{}) Term {
-	return constructRootTerm("Round", p.Term_ROUND, args, map[string]interface{}{})
-}
+func Round(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ceil rounds the given value up, returning the smallest integer value greater
 // than or equal to the given value (the value’s ceiling).
-func (t Term) Ceil(args ...interface{}) Term {
-	return constructMethodTerm(t, "Ceil", p.Term_CEIL, args, map[string]interface{}{})
-}
+func (t Term) Ceil(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Ceil rounds the given value up, returning the smallest integer value greater
 // than or equal to the given value (the value’s ceiling).
-func Ceil(args ...interface{}) Term {
-	return constructRootTerm("Ceil", p.Term_CEIL, args, map[string]interface{}{})
-}
+func Ceil(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Floor rounds the given value down, returning the largest integer value less
 // than or equal to the given value (the value’s floor).
-func (t Term) Floor(args ...interface{}) Term {
-	return constructMethodTerm(t, "Floor", p.Term_FLOOR, args, map[string]interface{}{})
-}
+func (t Term) Floor(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // Floor rounds the given value down, returning the largest integer value less
 // than or equal to the given value (the value’s floor).
-func Floor(args ...interface{}) Term {
-	return constructRootTerm("Floor", p.Term_FLOOR, args, map[string]interface{}{})
-}
+func Floor(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }

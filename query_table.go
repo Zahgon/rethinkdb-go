@@ -1,9 +1,5 @@
 package rethinkdb
 
-import (
-	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
-)
-
 // TableCreateOpts contains the optional arguments for the TableCreate term
 type TableCreateOpts struct {
 	PrimaryKey           interface{} `rethinkdb:"primary_key,omitempty"`
@@ -14,20 +10,15 @@ type TableCreateOpts struct {
 	NonVotingReplicaTags interface{} `rethinkdb:"nonvoting_replica_tags,omitempty"`
 }
 
-func (o TableCreateOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o TableCreateOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // TableCreate creates a table. A RethinkDB table is a collection of JSON
 // documents.
 //
 // Note: Only alphanumeric characters and underscores are valid for the table name.
 func TableCreate(name interface{}, optArgs ...TableCreateOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructRootTerm("TableCreate", p.Term_TABLE_CREATE, []interface{}{name}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // TableCreate creates a table. A RethinkDB table is a collection of JSON
@@ -35,32 +26,21 @@ func TableCreate(name interface{}, optArgs ...TableCreateOpts) Term {
 //
 // Note: Only alphanumeric characters and underscores are valid for the table name.
 func (t Term) TableCreate(name interface{}, optArgs ...TableCreateOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "TableCreate", p.Term_TABLE_CREATE, []interface{}{name}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // TableDrop deletes a table. The table and all its data will be deleted.
-func TableDrop(args ...interface{}) Term {
-	return constructRootTerm("TableDrop", p.Term_TABLE_DROP, args, map[string]interface{}{})
-}
+func TableDrop(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // TableDrop deletes a table. The table and all its data will be deleted.
-func (t Term) TableDrop(args ...interface{}) Term {
-	return constructMethodTerm(t, "TableDrop", p.Term_TABLE_DROP, args, map[string]interface{}{})
-}
+func (t Term) TableDrop(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // TableList lists all table names in a database.
-func TableList(args ...interface{}) Term {
-	return constructRootTerm("TableList", p.Term_TABLE_LIST, args, map[string]interface{}{})
-}
+func TableList(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // TableList lists all table names in a database.
-func (t Term) TableList(args ...interface{}) Term {
-	return constructMethodTerm(t, "TableList", p.Term_TABLE_LIST, args, map[string]interface{}{})
-}
+func (t Term) TableList(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // IndexCreateOpts contains the optional arguments for the IndexCreate term
 type IndexCreateOpts struct {
@@ -68,9 +48,7 @@ type IndexCreateOpts struct {
 	Geo   interface{} `rethinkdb:"geo,omitempty"`
 }
 
-func (o IndexCreateOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o IndexCreateOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // IndexCreate creates a new secondary index on a table. Secondary indexes
 // improve the speed of many read queries at the slight cost of increased
@@ -82,11 +60,8 @@ func (o IndexCreateOpts) toMap() map[string]interface{} {
 //   - Geospatial indexes based on indexes of geometry objects, created when the
 //     geo optional argument is true.
 func (t Term) IndexCreate(name interface{}, optArgs ...IndexCreateOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "IndexCreate", p.Term_INDEX_CREATE, []interface{}{name}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // IndexCreateFunc creates a new secondary index on a table. Secondary indexes
@@ -101,52 +76,36 @@ func (t Term) IndexCreate(name interface{}, optArgs ...IndexCreateOpts) Term {
 //   - Compound indexes based on multiple fields.
 //   - Multi indexes based on arrays of values, created when the multi optional argument is true.
 func (t Term) IndexCreateFunc(name, indexFunction interface{}, optArgs ...IndexCreateOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "IndexCreate", p.Term_INDEX_CREATE, []interface{}{name, funcWrap(indexFunction)}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // IndexDrop deletes a previously created secondary index of a table.
-func (t Term) IndexDrop(args ...interface{}) Term {
-	return constructMethodTerm(t, "IndexDrop", p.Term_INDEX_DROP, args, map[string]interface{}{})
-}
+func (t Term) IndexDrop(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // IndexList lists all the secondary indexes of a table.
-func (t Term) IndexList(args ...interface{}) Term {
-	return constructMethodTerm(t, "IndexList", p.Term_INDEX_LIST, args, map[string]interface{}{})
-}
+func (t Term) IndexList(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // IndexRenameOpts contains the optional arguments for the IndexRename term
 type IndexRenameOpts struct {
 	Overwrite interface{} `rethinkdb:"overwrite,omitempty"`
 }
 
-func (o IndexRenameOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o IndexRenameOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // IndexRename renames an existing secondary index on a table.
 func (t Term) IndexRename(oldName, newName interface{}, optArgs ...IndexRenameOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "IndexRename", p.Term_INDEX_RENAME, []interface{}{oldName, newName}, opts)
+	_ = "STUB: not implemented"
+	return *new(Term)
 }
 
 // IndexStatus gets the status of the specified indexes on this table, or the
 // status of all indexes on this table if no indexes are specified.
-func (t Term) IndexStatus(args ...interface{}) Term {
-	return constructMethodTerm(t, "IndexStatus", p.Term_INDEX_STATUS, args, map[string]interface{}{})
-}
+func (t Term) IndexStatus(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // IndexWait waits for the specified indexes on this table to be ready, or for
 // all indexes on this table to be ready if no indexes are specified.
-func (t Term) IndexWait(args ...interface{}) Term {
-	return constructMethodTerm(t, "IndexWait", p.Term_INDEX_WAIT, args, map[string]interface{}{})
-}
+func (t Term) IndexWait(args ...interface{}) Term { _ = "STUB: not implemented"; return *new(Term) }
 
 // ChangesOpts contains the optional arguments for the Changes term
 type ChangesOpts struct {
@@ -159,15 +118,7 @@ type ChangesOpts struct {
 }
 
 // ChangesOpts contains the optional arguments for the Changes term
-func (o ChangesOpts) toMap() map[string]interface{} {
-	return optArgsToMap(o)
-}
+func (o ChangesOpts) toMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Changes returns an infinite stream of objects representing changes to a query.
-func (t Term) Changes(optArgs ...ChangesOpts) Term {
-	opts := map[string]interface{}{}
-	if len(optArgs) >= 1 {
-		opts = optArgs[0].toMap()
-	}
-	return constructMethodTerm(t, "Changes", p.Term_CHANGES, []interface{}{}, opts)
-}
+func (t Term) Changes(optArgs ...ChangesOpts) Term { _ = "STUB: not implemented"; return *new(Term) }

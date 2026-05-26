@@ -1,11 +1,7 @@
 package rethinkdb
 
 import (
-	"bytes"
-	"encoding/json"
 	"errors"
-	"fmt"
-	"strings"
 
 	p "gopkg.in/rethinkdb/rethinkdb-go.v6/ql2"
 )
@@ -29,43 +25,7 @@ var (
 	ErrQueryTimeout = errors.New("rethinkdb: query timeout")
 )
 
-func printCarrots(t Term, frames []*p.Frame) string {
-	var frame *p.Frame
-	if len(frames) > 1 {
-		frame, frames = frames[0], frames[1:]
-	} else if len(frames) == 1 {
-		frame, frames = frames[0], []*p.Frame{}
-	}
-
-	for i, arg := range t.args {
-		if frame.GetPos() == int64(i) {
-			t.args[i] = Term{
-				termType: p.Term_DATUM,
-				data:     printCarrots(arg, frames),
-			}
-		}
-	}
-
-	for k, arg := range t.optArgs {
-		if frame.GetOpt() == k {
-			t.optArgs[k] = Term{
-				termType: p.Term_DATUM,
-				data:     printCarrots(arg, frames),
-			}
-		}
-	}
-
-	b := &bytes.Buffer{}
-	for _, c := range t.String() {
-		if c != '^' {
-			b.WriteString(" ")
-		} else {
-			b.WriteString("^")
-		}
-	}
-
-	return b.String()
-}
+func printCarrots(t Term, frames []*p.Frame) string { _ = "STUB: not implemented"; return "" }
 
 // Error constants
 var ErrEmptyResult = errors.New("The result does not contain any more rows")
@@ -79,35 +39,20 @@ type rqlServerError struct {
 	term     *Term
 }
 
-func (e rqlServerError) Error() string {
-	var err = "An error occurred"
-	if e.response != nil {
-		json.Unmarshal(e.response.Responses[0], &err)
-	}
+func (e rqlServerError) Error() string { _ = "STUB: not implemented"; return "" }
 
-	if e.term == nil {
-		return fmt.Sprintf("rethinkdb: %s", err)
-	}
-
-	return fmt.Sprintf("rethinkdb: %s in:\n%s", err, e.term.String())
-
-}
-
-func (e rqlServerError) String() string {
-	return e.Error()
-}
+func (e rqlServerError) String() string { _ = "STUB: not implemented"; return "" }
 
 type rqlError string
 
-func (e rqlError) Error() string {
-	return fmt.Sprintf("rethinkdb: %s", string(e))
-}
+func (e rqlError) Error() string { _ = "STUB: not implemented"; return "" }
 
 func (e rqlError) String() string {
-	return e.Error()
-}
+	_ = "STUB: not implemented"
 
-// Exported Error "Implementations"
+	// Exported Error "Implementations"
+	return ""
+}
 
 type RQLClientError struct{ rqlServerError }
 type RQLCompileError struct{ rqlServerError }
@@ -138,55 +83,24 @@ type RQLConnectionError struct {
 	rqlError
 }
 
-func createClientError(response *Response, term *Term) error {
-	return RQLClientError{rqlServerError{response, term}}
-}
+func createClientError(response *Response, term *Term) error { _ = "STUB: not implemented"; return nil }
 
 func createCompileError(response *Response, term *Term) error {
-	return RQLCompileError{rqlServerError{response, term}}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func createRuntimeError(errorType p.Response_ErrorType, response *Response, term *Term) error {
-	serverErr := rqlServerError{response, term}
-
-	switch errorType {
-	case p.Response_QUERY_LOGIC:
-		return RQLQueryLogicError{RQLRuntimeError{serverErr}}
-	case p.Response_NON_EXISTENCE:
-		return RQLNonExistenceError{RQLQueryLogicError{RQLRuntimeError{serverErr}}}
-	case p.Response_RESOURCE_LIMIT:
-		return RQLResourceLimitError{RQLRuntimeError{serverErr}}
-	case p.Response_USER:
-		return RQLUserError{RQLRuntimeError{serverErr}}
-	case p.Response_INTERNAL:
-		return RQLInternalError{RQLRuntimeError{serverErr}}
-	case p.Response_OP_FAILED:
-		return RQLOpFailedError{RQLAvailabilityError{RQLRuntimeError{serverErr}}}
-	case p.Response_OP_INDETERMINATE:
-		return RQLOpIndeterminateError{RQLAvailabilityError{RQLRuntimeError{serverErr}}}
-	default:
-		return RQLRuntimeError{serverErr}
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Error type helpers
 
 // IsConflictErr returns true if the error is non-nil and the query failed
 // due to a duplicate primary key.
-func IsConflictErr(err error) bool {
-	if err == nil {
-		return false
-	}
-
-	return strings.HasPrefix(err.Error(), "Duplicate primary key")
-}
+func IsConflictErr(err error) bool { _ = "STUB: not implemented"; return false }
 
 // IsTypeErr returns true if the error is non-nil and the query failed due
 // to a type error.
-func IsTypeErr(err error) bool {
-	if err == nil {
-		return false
-	}
-
-	return strings.HasPrefix(err.Error(), "Expected type")
-}
+func IsTypeErr(err error) bool { _ = "STUB: not implemented"; return false }
